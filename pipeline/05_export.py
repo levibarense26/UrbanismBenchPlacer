@@ -6,7 +6,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from settings import ACS_YEAR
+from settings import ACS_YEAR, IMPACT_PRODUCT_FIELD
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -14,14 +14,14 @@ RAW = DATA / "raw"
 VARIABLES = {
     "pct_65_plus": ("Age 65+", "%", "Share of residents age 65 or older in the stop's block group (ACS B01001)."),
     "pct_disability": ("Disability", "%", "Share of the civilian noninstitutionalized population with a disability in the stop's tract (ACS B18101)."),
-    "weekday_trips": ("Weekday trips", "trips", "Distinct scheduled weekday trips that allow boarding at this stop (TheRide GTFS)."),
+    "weekday_trips": ("Weekday trips", "trips", "Distinct scheduled weekday trips that allow boarding at this stop. Trips indicate scheduled service and do not measure boardings (TheRide GTFS)."),
     "peak_headway_min": ("Peak headway", "min", "Average gap between departures across routes within 7–9 a.m. and 4–6 p.m., requiring at least two departures in each peak (TheRide GTFS)."),
     "pct_zero_vehicle": ("Households without a vehicle", "%", "Share of occupied households with no vehicle available in the stop's block group (ACS B25044)."),
     "pct_transit_commute": ("Public transit commute", "%", "Share of workers age 16 or older commuting by public transit in the stop's block group (ACS B08301)."),
 }
 SCORES = {
     "need_score": ("Need", "Higher where more nearby residents are older or have a disability.", ["pct_65_plus", "pct_disability"]),
-    "impact_score": ("Impact", "Higher at stops with more weekday trips and longer gaps between peak departures.", ["weekday_trips", "peak_headway_min"]),
+    "impact_score": ("Impact", "Ranks weekday trips multiplied by the average peak gap. Higher scores favor stops where frequent service and longer waits coincide.", ["weekday_trips", "peak_headway_min"]),
     "equity_score": ("Equity", "Higher where more nearby households lack a vehicle or more workers commute by transit.", ["pct_zero_vehicle", "pct_transit_commute"]),
 }
 
@@ -64,7 +64,7 @@ def export_stops(scored_path=RAW / "scored_stops_b25044.geojson"):
     features = []
     for item in scored["features"]:
         row = item["properties"]
-        props = {key: row[key] for key in ("stop_id", "stop_name", *SCORES, *VARIABLES)}
+        props = {key: row[key] for key in ("stop_id", "stop_name", *SCORES, *VARIABLES, IMPACT_PRODUCT_FIELD)}
         props.update({f"pctl_{key}": row[f"pctl_{key}"] for key in VARIABLES})
         props["routes"] = row["routes"]
         stop_id = row["stop_id"]
@@ -143,11 +143,8 @@ def make_config(stops, feed):
                          "disability_geography": "tract", "zero_vehicle_geography": "block group"},
         "sources": ["Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide",
                     "U.S. Census Bureau ACS 5-year estimates and cartographic boundaries",
-                    "Michigan Urbanism bench inventory", "Bench evidence from OpenStreetMap contributors (ODbL)"],
-        "help": ["Choose Need, Impact, or Equity to see how stops rank.",
-                 "Scores use percentiles among stops in this dataset and should be read as relative rankings.",
-                 "Select a stop to see its three scores and the underlying data.",
-                 "Dark navy markers show Michigan Urbanism benches. White markers show OpenStreetMap benches or shelters. Hollow gray circles indicate missing scores."],
+                    "Michigan Urbanism bench inventory", "Bench and shelter evidence from OpenStreetMap contributors (ODbL)"],
+
     }
 
 

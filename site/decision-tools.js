@@ -23,19 +23,11 @@ function activeScore(stop, state, shares = weightShares(state.weights)) {
   return used.reduce((score, [key, share]) => score + stop[key] * share, 0);
 }
 
-// Apply the same eligibility rule to rankings and planner additions.
-function matchesFilters(stop, state, scoreKeys) {
-  const { hideBenched, routes, completeDataOnly } = state.filters;
-  return !(hideBenched && stop.has_bench) &&
-    (!routes.length || stop.routes.some(route => routes.includes(route))) &&
-    (!completeDataOnly || scoreKeys.every(key => stop[key] != null));
-}
-
 // Derive the full view once for each rendered state.
-function deriveView(stops, state, keys) {
+function deriveView(stops, state) {
   const shares = weightShares(state.weights);
   const scoring = stop => activeScore(stop, state, shares);
-  const candidates = stops.filter(stop => matchesFilters(stop, state, keys));
+  const candidates = stops.filter(stop => !stop.has_bench);
   const eligible = new Set(candidates.map(stop => stop.stop_id));
   const scored = candidates.map(stop => ({ stop, value: scoring(stop) }));
   const ranked = scored.filter(item => item.value != null).sort((a, b) =>
@@ -112,49 +104,6 @@ function updateBlend(controls, config, state, view) {
   controls.excluded.textContent = message(config.tier2.text.excluded, { count: view.excluded });
 }
 
-// Build an accessible multi-select using independent route checkboxes.
-function buildFilters(ui, stops, config, update) {
-  const { text } = config.tier2;
-  function checkbox(label, action) {
-    const wrapper = element("label", "filter-option");
-    const input = element("input");
-    input.type = "checkbox";
-    input.addEventListener("change", () => action(input.checked));
-    wrapper.append(input, document.createTextNode(label));
-    return { wrapper, input };
-  }
-  const bench = checkbox(text.hide, checked => update(s => { s.filters.hideBenched = checked; }));
-  const complete = checkbox(text.complete, checked => update(s => { s.filters.completeDataOnly = checked; }));
-  const disclosure = element("details", "route-selector");
-  const caption = element("summary", "", text.routes);
-  const routes = [...new Set(stops.flatMap(stop => stop.routes))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
-  const grid = element("div", "route-grid");
-  const inputs = routes.map(route => {
-    const option = checkbox(route, checked => update(s => {
-      s.filters.routes = checked ? [...s.filters.routes, route] : s.filters.routes.filter(value => value !== route);
-    }));
-    grid.append(option.wrapper);
-    return { route, input: option.input };
-  });
-  disclosure.append(caption, element("p", "decision-note", text.routeHelp), grid);
-  const count = element("p", "decision-note");
-  ui.append(bench.wrapper, element("p", "decision-note", text.context), complete.wrapper, disclosure,
-    decisionButton(text.clearFilters, () => update(s => {
-      s.filters = defaultFilters(config);
-    })), count);
-  return { bench, complete, inputs, count, caption };
-}
-
-// Keep the filter controls synchronized after a clear operation.
-function updateFilters(controls, filters, view, total, text) {
-  controls.bench.input.checked = filters.hideBenched;
-  controls.complete.input.checked = filters.completeDataOnly;
-  for (const { route, input } of controls.inputs) input.checked = filters.routes.includes(route);
-  controls.caption.textContent = `${text.routes} · ${filters.routes.length ?
-    message(text.routesSummary, { count: filters.routes.length }) : text.routesNone}`;
-  controls.count.textContent = message(text.showing, { shown: view.eligible.size, total });
-}
-
 // Build a reusable disclosure for each panel.
 function decisionPanel(name, title, open = false) {
   const panel = element("details", "decision-panel");
@@ -187,7 +136,12 @@ function buildRanking(ui, config, update) {
   const empty = element("p", "decision-note");
   const list = element("ol", "rank-list");
   list.tabIndex = -1;
-  ui.append(label, element("p", "decision-note", text.ties), empty, list);
+  const header = element("div", "ranking-header");
+  const note = element("p", "decision-note rank-tie-note", text.ties);
+  note.id = "rank-tie-note";
+  select.setAttribute("aria-describedby", note.id);
+  header.append(label, note);
+  ui.append(header, empty, list);
   return { select, empty, list };
 }
 
@@ -257,7 +211,7 @@ function formatMean(stops, field, text) {
 }
 
 // Render plan membership, validation, cost, and component comparisons.
-function updatePlanner(ui, config, state, view, byStop, averages, update) {
+function updatePlanner(ui, config, state, byStop, averages, update) {
   const { text, planCap } = config.tier2;
   const planned = state.plan.map(id => byStop.get(id));
   ui.count.textContent = message(text.count, { count: planned.length, cap: planCap });
@@ -272,7 +226,6 @@ function updatePlanner(ui, config, state, view, byStop, averages, update) {
   const items = planned.map(stop => {
     const item = element("li");
     const name = element("span", "", stop.stop_name);
-    if (!view.eligible.has(stop.stop_id)) name.append(element("small", "", text.filtered));
     const remove = decisionButton(text.remove, () => update(s => {
       s.plan = s.plan.filter(id => id !== stop.stop_id);
       s.confirmClear = false;
@@ -290,7 +243,7 @@ function updatePlanner(ui, config, state, view, byStop, averages, update) {
 // Build each input row with a bar only when a percentile exists.
 function driverRow(driver, config) {
   const { text } = config.tier2;
-  const meta = config.variables[driver.field];
+  const meta = driver.meta ?? config.variables[driver.field];
   const row = element("div", "driver-row");
   row.append(element("div", "", `${meta.label} · ${formatValue(driver.raw, meta.unit, text.noData)}`));
   if (driver.percentile == null) {
@@ -306,40 +259,52 @@ function driverRow(driver, config) {
   return row;
 }
 
-// Explain component and weighted blend inputs using configured phrases.
+// Impact uses the product rank. Its two raw input ranks are context.
+function driverGroup(stop, config, key, weight) {
+  const score = config.scores[key];
+  const product = config.impactMethod;
+  const contextual = score.variables.map(field => ({
+    field, raw: stop[field], percentile: stop[`pctl_${field}`], weight: weight / score.variables.length,
+  })).sort((a, b) => (b.percentile ?? -1) - (a.percentile ?? -1));
+  if (key !== product.scoreKey) return { score, weight, values: contextual, contextual: [] };
+  const driver = {
+    field: product.productField, raw: stop[product.productField], percentile: stop[key],
+    weight, meta: product.productDisplay,
+  };
+  return { score, weight, values: [driver], contextual };
+}
+
+// Show weighted contributions and keep the source input bars visible.
 function buildDrivers(stop, config, state, view) {
-  const { text } = config.tier2;
-  const keys = state.mode === "blend" ? Object.keys(config.scores) : [state.selectedScore];
-  const groups = keys.map(key => {
-    const score = config.scores[key];
-    const weight = state.mode === "blend" ? view.shares[key] : 1;
-    const values = score.variables.map(field => ({ field, raw: stop[field],
-      percentile: stop[`pctl_${field}`], weight }));
-    values.sort((a, b) => (b.percentile ?? -1) - (a.percentile ?? -1));
-    return { score, weight, values };
-  });
-  const drivers = groups.flatMap(group => group.values).filter(item => item.percentile != null && item.weight > 0)
+  const { text, driverHighThreshold } = config.tier2;
+  const isBlend = state.mode === "blend";
+  const keys = isBlend ? Object.keys(config.scores) : [state.selectedScore];
+  const groups = keys.map(key => driverGroup(stop, config, key, isBlend ? view.shares[key] : 1));
+  const drivers = groups.flatMap(group => group.values)
+    .filter(item => item.percentile != null && item.weight > 0)
     .sort((a, b) => b.percentile * b.weight - a.percentile * a.weight).slice(0, 2);
-  const phrases = drivers.map(item => config.driverPhrases[item.field][item.percentile >= config.tier2.driverHighThreshold ? "high" : "low"]);
+  const phrases = drivers.map(item => config.driverPhrases[item.field][item.percentile >= driverHighThreshold ? "high" : "low"]);
   const section = element("section", "drivers");
   section.append(element("h4", "", text.why),
     element("p", "", phrases.length ? message(text.drivers, { phrases: phrases.join(text.driverJoin) }) : text.noDrivers),
     element("p", "variable-definition", text.percentileHelp));
-  for (const { score, weight, values } of groups) {
-    if (state.mode === "blend") section.append(element("h5", "", weight ? score.label : `${score.label} · ${text.unweighted}`));
-    for (const item of values) section.append(driverRow(item, config));
+  for (const { score, weight, values, contextual } of groups) {
+    if (isBlend) section.append(element("h5", "", weight ? score.label : `${score.label} · ${text.unweighted}`));
+    if (contextual.length) section.append(element("p", "decision-note", config.impactMethod.formula));
+    for (const driver of values) section.append(driverRow(driver, config));
+    if (contextual.length) section.append(element("p", "decision-note", config.impactMethod.context));
+    for (const driver of contextual) section.append(driverRow(driver, config));
   }
   return section;
 }
 
 // Keep planner eligibility in sync with filters, existing benches, and capacity.
-function popupPlanAction(stop, config, state, view, update) {
+function popupPlanAction(stop, config, state, update) {
   const { text, planCap } = config.tier2;
   const planned = state.plan.includes(stop.stop_id);
   const container = element("div", "popup-plan");
   let blocked = "";
   if (stop.has_bench) blocked = text.benchBlocked;
-  else if (!planned && !view.eligible.has(stop.stop_id)) blocked = text.filterBlocked;
   else if (!planned && state.plan.length >= planCap) blocked = message(text.cap, { cap: planCap });
   const action = decisionButton(planned ? text.remove : text.add, () => update(s => {
     if (planned) s.plan = s.plan.filter(id => id !== stop.stop_id);
@@ -352,18 +317,12 @@ function popupPlanAction(stop, config, state, view, update) {
   return container;
 }
 
-// Read filter defaults without mutating the published configuration.
-function defaultFilters(config) {
-  const defaults = config.tier2.defaultFilters;
-  return { ...defaults, routes: [...defaults.routes] };
-}
-
 // Hold interactive state here and coalesce slider events into one frame.
 function makeDecisionState(config) {
   return {
     selectedScore: config.default_score, mode: "single",
     weights: Object.fromEntries(Object.keys(config.scores).map(key => [key, config.tier2.equalWeight])),
-    filters: defaultFilters(config), limit: config.tier2.limits[0],
+    limit: config.tier2.limits[0],
     plan: [], benchCost: null, costInvalid: false, confirmClear: false,
     mobilePanel: "scores",
   };
@@ -376,9 +335,9 @@ function startDecisionTools(config, stops, markerLayer) {
   const byStop = new Map(features.map(stop => [stop.stop_id, stop]));
   const state = makeDecisionState(config);
   const { title, text } = config.tier2;
-  const panelIds = ["scores", "filters", "ranked", "plan"];
+  const panelIds = ["scores", "ranked", "plan"];
   const panels = panelIds.map(id => decisionPanel(id, title[id], id === "scores" || id === "ranked"));
-  const [scores, filters, ranking, plan] = panels.map(item => item.body);
+  const [scores, ranking, plan] = panels.map(item => item.body);
   const controls = byId("scores");
   scores.append(controls);
   byId("decision-panels").append(...panels.map(item => item.panel));
@@ -391,14 +350,13 @@ function startDecisionTools(config, stops, markerLayer) {
     }
   };
   const blend = buildBlend(controls, config, state, update);
-  const filterControls = buildFilters(filters, features, config, update);
   const rankingControls = buildRanking(ranking, config, update);
   const planControls = buildPlanner(plan, config, update);
   const averages = Object.fromEntries(keys.map(key => [key, formatMean(features, key, text)]));
   const phone = matchMedia("(max-width: 48rem)");
   wirePanels(panels, phone, state, update);
   buildControls(config, key => update(s => { s.selectedScore = key; }));
-  const render = () => renderDecisionView({ config, state, features, keys, markerLayer, blend, filterControls,
+  const render = () => renderDecisionView({ config, state, features, markerLayer, blend,
     rankingControls, planControls, averages, byStop, update, panels, phone });
   render();
 }
@@ -417,10 +375,10 @@ function wirePanels(panels, phone, state, update) {
 
 // Render controls, overlays, ranking, plan, and announcement together.
 function renderDecisionView(context) {
-  const { config, state, features, keys, markerLayer, blend, filterControls, rankingControls,
+  const { config, state, features, markerLayer, blend, rankingControls,
     planControls, averages, byStop, update, panels, phone } = context;
   const { text } = config.tier2;
-  const view = deriveView(features, state, keys);
+  const view = deriveView(features, state);
   const isBlend = state.mode === "blend";
   const selected = config.scores[state.selectedScore];
   const label = isBlend ? text.blend : selected.label;
@@ -428,9 +386,8 @@ function renderDecisionView(context) {
   byId("score-description").textContent = isBlend ? text.blendDescription : selected.description;
   markerLayer.renderStops(view.scoring, { state, view, update });
   updateBlend(blend, config, state, view);
-  updateFilters(filterControls, state.filters, view, features.length, text);
   updateRanking(rankingControls, config, state, view, markerLayer, label);
-  updatePlanner(planControls, config, state, view, byStop, averages, update);
+  updatePlanner(planControls, config, state, byStop, averages, update);
   renderLegend(label, config);
   if (phone.matches) for (const { panel } of panels) panel.open = panel.dataset.panel === state.mobilePanel;
   const announcement = message(text.announce, {

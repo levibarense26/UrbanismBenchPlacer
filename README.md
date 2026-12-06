@@ -50,7 +50,7 @@ Scripts protect existing output files. Archive the current outputs outside the p
 
 ## Read the scores and data
 
-Each input receives an ascending percentile rank across stops with data, with average ranks for ties. Each score is the mean of two percentile ranks and is null when either input is unavailable. Longer peak headways rank higher. Disability uses tract-level ACS B18101; the other ACS fields use block groups. The site reports relative rankings. ACS margins of error are available for analysis in `data/acs_estimates_moe.csv`.
+Each input receives an ascending percentile rank across stops with data, with average ranks for ties. Need and Equity average two input percentiles. Impact percentile-ranks weekday trips multiplied by the average peak headway. A score is null when either input is unavailable. Scheduled departures are a proxy for service use, and the product is not a count of boardings or actual wait minutes. Disability uses tract-level ACS B18101; the other ACS fields use block groups. The site reports relative rankings. ACS margins of error are available for analysis in `data/acs_estimates_moe.csv`.
 
 ### Stop feature properties
 
@@ -59,7 +59,7 @@ Each input receives an ascending percentile rank across stops with data, with av
 | Property | Meaning |
 | --- | --- |
 | `stop_id`, `stop_name` | TheRide GTFS identifier and display name |
-| `need_score`, `impact_score`, `equity_score` | Full-precision means from 0 to 100, or null. Displayed as whole numbers in Tier 1. |
+| `need_score`, `impact_score`, `equity_score` | Full-precision scores from 0 to 100, or null. Displayed as whole numbers on the map. |
 | `has_bench` | Boolean indicating a bench assigned to this GTFS stop |
 | `pct_65_plus` | Percent of residents age 65 or older (ACS B01001) |
 | `pct_disability` | Percent of the civilian noninstitutionalized population with a disability (ACS B18101) |
@@ -69,6 +69,7 @@ Each input receives an ascending percentile rank across stops with data, with av
 | `pct_transit_commute` | Percent of workers age 16 or older commuting by public transit (ACS B08301) |
 
 | `pctl_pct_65_plus`, `pctl_pct_disability`, `pctl_weekday_trips`, `pctl_peak_headway_min`, `pctl_pct_zero_vehicle`, `pctl_pct_transit_commute` | Input percentiles from 0 to 100, or null. Ranks use unrounded raw inputs, with longer wait times ranking higher. |
+| `impact_trip_gap_product` | Unrounded weekday trips multiplied by mean peak headway, or null. Impact is its percentile rank. |
 | `routes` | Unique TheRide route short names for boardable trips on the scoring weekday. An empty array means no qualifying routes. |
 
 Percentages are rounded to one decimal. Route features are MultiLineStrings with `route_id` and `route_short_name`. The separate `benches_unlinked.geojson` contains active benches without a GTFS ID, including Packard and Hill during the detour.
@@ -89,17 +90,25 @@ After committing and pushing the desired website version, import the GitHub repo
 
 - **Scores** switches between a single score and a weighted blend. Each slider starts at 33 and shares are normalized. Whole-number shares use largest-remainder rounding so the display adds to 100 whenever any weight is positive. An unavailable component with a positive share makes that stop's blend unavailable. With all weights at zero, the ranking is empty.
 - **Ranked stops** shows the highest 10, 20, or 50 eligible stops. Select one to zoom and open its popup. Ties use unrounded Impact descending, then stop ID ascending. Popups show the component scores, raw inputs, and what drives the active ranking.
-- **Filters** include any selected weekday route and optionally require all three component scores. Existing benches stay on the map for context and are excluded from ranking by default. The plan keeps already-selected stops visible through filter changes.
+- **Existing amenities** remain visible on the map. Stops with recorded benches or shelters are excluded from ranking and the bench plan.
 - **Bench plan** holds up to 50 stops and clears on reload. The cost starts blank and uses the positive number entered by the user. Plan averages and averages across the full mapped stop set display their non-null counts.
 
 ### Edit the decision text and settings
 
-The browser reads `tier2`, `blendReadouts`, and `driverPhrases` from `site/data/config.json`. `tier2` contains panel titles, UI text, default filter settings, the list sizes and plan limit, and scoring display thresholds. `blendReadouts` contains the weight explanations. `driverPhrases` has high and low phrases for each raw field. Keep named placeholders such as `{count}`, `{value}`, and `{phrases}` intact when editing copy.
+The browser reads `tier2`, `blendReadouts`, and `driverPhrases` from `site/data/config.json`. `tier2` contains panel titles, UI text, the list sizes and plan limit, and scoring display thresholds. `blendReadouts` contains the weight explanations. `driverPhrases` has high and low phrases for each raw field. Keep named placeholders such as `{count}`, `{value}`, and `{phrases}` intact when editing copy.
 
 Maintain the same three keys in `pipeline/tier2_config.json`, the canonical template merged by the exporter. For a copy-only edit, apply the same change to both files so it appears immediately and survives a data refresh.
 
 ### OpenStreetMap bench evidence
 
-`data/osm_bench_review.csv` contains all candidate pairs. `data/osm_benches_approved.csv` supplies approved TheRide IDs to the exporter separately from the club inventory. Direct matches have a matching OSM reference on a nearby transit feature with bench=yes. Proximity-only matches are within 10 meters. `bench_source` is club, osm_direct, osm_proximity, or null. Both OSM categories count toward has_bench and the default ranking filter. Re-audit against the current feed before reusing OSM IDs. [OpenStreetMap contributors and license](https://www.openstreetmap.org/copyright)
+`data/osm_bench_review.csv` contains all candidate pairs. `data/osm_benches_approved.csv` supplies approved TheRide IDs to the exporter separately from the club inventory. Direct matches have a matching OSM reference on a nearby transit feature with bench=yes. Proximity-only matches are within 10 meters. `bench_source` is club, osm_direct, osm_proximity, or null. Both OSM categories count toward has_bench and the ranking exclusion. Re-audit against the current feed before reusing OSM IDs. [OpenStreetMap contributors and license](https://www.openstreetmap.org/copyright)
 
-Shelters are audited separately in `data/osm_shelter_review.csv` and approved in `data/osm_shelters_approved.csv`. `osm_shelter_source` records direct or proximity shelter evidence. The legacy `has_bench` flag now covers the union of benches and shelters for ranking and planning. A shelter may lack seating. Navy markers show Michigan Urbanism benches and white markers show OSM bench or shelter evidence.
+Shelters are audited separately in `data/osm_shelter_review.csv` and approved in `data/osm_shelters_approved.csv`. `osm_shelter_source` records direct or proximity shelter evidence. The legacy `has_bench` flag now covers the union of benches and shelters for ranking and planning. A shelter may lack seating. Thick black rings with white fills show Michigan Urbanism benches. White diamonds show OSM bench or shelter evidence. Thin hollow gray circles mark missing scores.
+
+The `impactMethod` config key provides the product field, label, units, and popup explanation. The `footer` key supplies the schedule and ACS date templates. Maintain these keys in `pipeline/tier2_config.json` and copy their changes to `site/data/config.json` for immediate preview. The feed identifier remains in `data_vintage.gtfs_version` for reproducibility.
+
+## Editing the About panel
+
+In `site/data/config.json`, edit the `aboutPanel` object. Use `buttonLabel` for the header button, `title` for the drawer title, and `heading` and `body` for each of the three entries in `sections`. Separate paragraphs in the JSON string with two escaped newlines (`\n\n`). The panel renders plain text with optional paired double asterisks for bold emphasis. Edit `usageGuide` in the same config to change the instructions below the page title. An empty `body` displays only the heading.
+
+Club members can update this copy without touching JavaScript. Keep the same `aboutPanel` object in `pipeline/tier2_config.json` so copy edits survive the next data export.

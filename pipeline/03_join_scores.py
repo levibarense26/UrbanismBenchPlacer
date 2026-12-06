@@ -7,7 +7,7 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
-from settings import ACS_YEAR
+from settings import ACS_YEAR, IMPACT_PRODUCT_FIELD, IMPACT_PRODUCT_INPUTS
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -74,16 +74,24 @@ def join_census(stops):
     return zero_groups
 
 
+def percentile(values):
+    ranks = values.rank(method="average", ascending=True)
+    count = values.count()
+    if count <= 1:
+        return ranks * 50
+    return 100 * (ranks - 1).div(count - 1)
+
+
 def score(stops):
     for label, fields in SCORE_INPUTS.items():
-        ranks = stops[fields].rank(method="average", ascending=True)
-        count = stops[fields].count()
-        percentiles = 100 * (ranks - 1).div((count - 1).where(count.gt(1)))
-        for field in count[count.eq(1)].index:
-            percentiles[field] = ranks[field] * 50
-        for field in fields:
-            stops[f"pctl_{field}"] = percentiles[field]
-        stops[label] = percentiles.mean(axis=1, skipna=False)
+        ranked_fields = [f"pctl_{field}" for field in fields]
+        for field, ranked in zip(fields, ranked_fields):
+            stops[ranked] = percentile(stops[field])
+        if label != "impact_score":
+            stops[label] = stops[ranked_fields].mean(axis=1, skipna=False)
+    trips, gap = IMPACT_PRODUCT_INPUTS
+    stops[IMPACT_PRODUCT_FIELD] = stops[trips] * stops[gap]
+    stops["impact_score"] = percentile(stops[IMPACT_PRODUCT_FIELD])
 
 
 def write_report(stops, ambiguous, zero_groups):
@@ -94,7 +102,7 @@ def write_report(stops, ambiguous, zero_groups):
         f"- Stops on multiple polygons, left unassigned: {', '.join(ambiguous) or 'none'}",
         f"- Zero-population block groups: {', '.join(zero_groups) or 'none'}",
         "- Each input uses ascending average-tie ranks rescaled from 0 to 100. Longer headways rank higher. A sole non-null value ranks at 50.",
-        "- Scores are null if either input is null. Correlations use pairwise complete rows.", "",
+        "- Need and Equity average two input percentiles. Impact is the percentile of weekday trips times mean peak headway. Scores are null if either input is null. Correlations use pairwise complete rows.", "",
         "Null counts", "", "```", stops.drop(columns="geometry").isna().sum().to_string(), "```", "",
     ]
     corr = stops[list(SCORE_INPUTS)].corr()

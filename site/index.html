@@ -5,20 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bench Placement Map | Michigan Urbanism</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=map-copy-3">
+  <script defer src="about-panel.js?v=map-copy-3"></script>
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
   <script defer src="decision-tools.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=map-copy-3"></script>
 </head>
 <body>
   <header class="page-header">
     <div><p class="organization">Michigan Urbanism</p><h1>Bench Placement Map</h1></div>
-    <button id="help-toggle" class="help-toggle" type="button" aria-label="How to read this map"
-      title="How to read this map" aria-controls="help-panel" aria-expanded="false">i</button>
+    <div class="header-actions">
+      <button id="about-toggle" class="decision-button about-toggle" type="button"
+        aria-haspopup="dialog" aria-controls="about-panel" aria-expanded="false" hidden></button>
+    </div>
   </header>
+  <dialog id="about-panel" class="about-panel" aria-labelledby="about-title" aria-modal="true">
+    <div class="about-header">
+      <h2 id="about-title"></h2>
+      <button id="about-close" class="decision-button" type="button" autofocus></button>
+    </div>
+    <div id="about-sections"></div>
+  </dialog>
   <main>
-    <section id="help-panel" class="help-panel" hidden>
-      <h2>How to read this</h2><div id="help-copy"></div>
+    <section id="usage-guide" class="usage-guide" aria-labelledby="usage-title" hidden>
+      <h2 id="usage-title"></h2>
+      <div id="usage-copy"></div>
     </section>
     <p id="status" class="status" role="status">Loading map data…</p>
     <div class="decision-layout" hidden>

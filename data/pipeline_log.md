@@ -180,3 +180,72 @@ User approved direct transit reference matches within the audit radius and proxi
 ## OpenStreetMap shelter evidence
 
 Snapshot 2026-12-05T21:22:02Z from https://ovp.dresel.systems/api-na/interpreter. Reviewed amenity=shelter and transit shelter=yes or shelter=separate. Accepted direct references within 30 m and proximity within 10 m, excluding standalone shelters explicitly typed for another purpose. Proximity uses the reported point or the Overpass center for ways and relations. A shelter tag does not establish that seating exists. Approved 57 shelter stops, including 15 new exclusions ({'osm_shelter_proximity': 9, 'osm_shelter_direct': 6}). The exports flag 87 TheRide stops. Club benches are navy and OSM benches and shelters are white.
+## Stop join and scores
+
+- Stop rows: 1072
+- Stops without a unique Washtenaw polygon: none
+- Stops on multiple polygons, left unassigned: none
+- Zero-population block groups: 261614005001, 261614006003, 261614025002, 261614026012, 261614036005, 261614043001, 261614055002, 261614127003, 261614143002, 261614145004, 261614470003, 261614550006, 261619802001, 261619804001
+- Each input uses ascending average-tie ranks rescaled from 0 to 100. Longer headways rank higher. A sole non-null value ranks at 50.
+- Need and Equity average two input percentiles. Impact is the percentile of weekday trips times mean peak headway. Scores are null if either input is null. Correlations use pairwise complete rows.
+
+Null counts
+
+```
+stop_id                      0
+stop_name                    0
+weekday_trips                0
+peak_headway_min             6
+routes                       0
+GEOID                        0
+pct_65_plus                 54
+pct_disability              54
+pct_zero_vehicle            57
+pct_transit_commute         72
+pctl_pct_65_plus            54
+pctl_pct_disability         54
+need_score                  54
+pctl_weekday_trips           0
+pctl_peak_headway_min        6
+pctl_pct_zero_vehicle       57
+pctl_pct_transit_commute    72
+equity_score                72
+impact_trip_gap_product      6
+impact_score                 6
+```
+
+Pearson correlation
+
+```
+              need_score  impact_score  equity_score
+need_score         1.000         0.132        -0.207
+impact_score       0.132         1.000        -0.142
+equity_score      -0.207        -0.142         1.000
+```
+
+- Pairs above 0.8: none
+
+## Impact product adopted
+
+User selected option A from impact_diagnosis.md. Impact is the ascending percentile of weekday boardable trips multiplied by mean peak headway, using average ranks for ties and only stops with both inputs. The product is a scheduled-service heuristic. Trips are a proxy for ridership. The product does not estimate actual rider waiting time. The original raw-input percentiles remain available as context.
+
+n=1066; null=6; min=0.000; max=100.000; mean=50.000; median=49.906; population SD=28.571.
+
+Counts for 0 to <10, 10 to <20, through 90 to 100: 101, 112, 107, 106, 166, 39, 24, 293, 11, 107.
+
+Exact ties involve 714 stops in 43 groups. Largest exact tie: 293. Zero reconstruction mismatches across all 3,216 component score slots, including nulls. Amenity flags, routes, raw values, input percentiles, Need, and Equity were verified against the prior export. Both stop copies are byte-identical.
+
+### Top ten places without a recorded bench or shelter
+
+| Rank | Stop ID | Stop name | Impact |
+| ---: | ---: | --- | ---: |
+| 1 | 428 | SB Green + Plymouth | 100.000 |
+| 2 | 480 | NB Green + Plymouth Green Mall | 99.906 |
+| 3 | 175 | Packard + Bergen | 99.155 |
+| 4 | 622 | EB Packard + Grant | 99.155 |
+| 5 | 623 | EB Packard + Oakdale | 99.155 |
+| 6 | 624 | EB Packard + Deake | 99.155 |
+| 7 | 625 | EB Packard + Foster | 99.155 |
+| 8 | 627 | EB Packard + Clubview | 99.155 |
+| 9 | 628 | EB Packard + Edison | 99.155 |
+| 10 | 630 | EB Packard + Kewanee | 99.155 |

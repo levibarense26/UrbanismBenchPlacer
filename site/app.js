@@ -2,7 +2,7 @@
 
 const COLORS = ["#f3ec9b", "#b7d47e", "#6eac83", "#337b79", "#254c68", "#20273f"];
 const SIZE_RANGE = [5, 11];
-const BENCH_STYLE = { radius: 9, color: "#111", weight: 3, fillColor: "#fff", fillOpacity: 1 };
+const BENCH_STYLE = { radius: 9, color: "#111", weight: 4, fillColor: "#fff", fillOpacity: 1 };
 const MISSING_STYLE = { radius: 4, color: "#68716d", weight: 1.5, fill: false };
 const ROUTE_STYLE = { color: "#6f7773", weight: 2, opacity: 0.6 };
 const POPUP_OPTIONS = { maxWidth: 290, minWidth: 180, autoPanPaddingTopLeft: [14, 100] };
@@ -26,7 +26,7 @@ async function loadJson(name) {
 }
 
 async function loadMapData() {
-  const config = await loadJson("config.json");
+  const config = await pageConfig;
   const names = ["stops.geojson", "routes.geojson", config.unlinked_benches_file];
   const results = await Promise.allSettled(names.map(name => loadJson(name)));
   const messages = results.filter(item => item.status === "rejected").map(item => item.reason.message);
@@ -53,10 +53,7 @@ function getRadius(score) {
 }
 
 function stopStyle(stop, score) {
-  if (stop.has_bench) {
-    const club = stop.bench_source === "club" || stop.stop_id == null;
-    return { ...BENCH_STYLE, fill: true, fillColor: club ? "#122743" : BENCH_STYLE.fillColor };
-  }
+  if (stop.has_bench) return { ...BENCH_STYLE, fill: true };
   if (score == null) return { ...MISSING_STYLE };
   return { radius: getRadius(score), color: "#33473d", weight: 0.8, fill: true,
     fillColor: getColor(score), fillOpacity: 0.92 };
@@ -128,7 +125,7 @@ function makePopup(stop, config, context) {
     popup.append(element("p", "bench-badge", `${label} · ${score == null ? config.tier2.text.noData : Math.round(score)}`));
   }
   popup.append(scoreRows(stop, config, state.mode === "single" ? state.selectedScore : null),
-    popupPlanAction(stop, config, state, view, update), buildDrivers(stop, config, state, view),
+    popupPlanAction(stop, config, state, update), buildDrivers(stop, config, state, view),
     underlyingData(stop, config));
   return popup;
 }
@@ -141,7 +138,7 @@ function renderLegend(label, config) {
   const labels = element("div", "gradient-labels");
   labels.append(element("span", "", "Lower priority"), element("span", "", "Higher priority"));
   const key = element("div", "legend-key");
-  for (const [style, text] of [["bench club-bench", clubLegend], ["bench", osmLegend], ["missing", "No data"], ["route", "TheRide route"]]) {
+  for (const [style, text] of [["bench", clubLegend], ["osm-diamond", osmLegend], ["missing", "No data"], ["route", "TheRide route"]]) {
     const swatch = element("span", `swatch ${style}`);
     swatch.setAttribute("aria-hidden", "true");
     key.append(swatch, element("span", "", text));
@@ -160,20 +157,29 @@ function buildControls(config, onSelect) {
     label.append(input, document.createTextNode(score.label));
     options.append(label);
   }
-  byId("help-copy").append(...config.help.map(text => element("p", "", text)));
-  const button = byId("help-toggle");
-  button.addEventListener("click", () => {
-    const panel = byId("help-panel");
-    panel.hidden = !panel.hidden;
-    button.setAttribute("aria-expanded", String(!panel.hidden));
-  });
 }
 
+// Show readable schedule dates and the ACS period from the data config.
 function renderSources(config) {
-  const vintage = config.data_vintage;
-  const date = value => value.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
-  const period = `GTFS ${vintage.gtfs_version} · ${date(vintage.gtfs_start)} to ${date(vintage.gtfs_end)} · Weekday ${vintage.service_date} · ACS ${vintage.acs_year - 4}–${vintage.acs_year}`;
-  byId("sources").append(element("p", "", period), ...config.sources.map(text => element("p", "", text)));
+  const { data_vintage: vintage, footer } = config;
+  const formatter = new Intl.DateTimeFormat(footer.locale, {
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+  });
+  const date = value => formatter.format(new Date(value.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3")));
+  const schedule = message(footer.schedule, { start: date(vintage.gtfs_start), end: date(vintage.gtfs_end) });
+  const service = message(footer.service, { date: date(vintage.service_date) });
+  const acs = message(footer.acs, { start: vintage.acs_year - 4, end: vintage.acs_year });
+  byId("sources").append(element("p", "", [schedule, service, acs].join(footer.separator)),
+    ...config.sources.map(text => element("p", "", text)));
+}
+
+// Reserve white diamonds for OpenStreetMap evidence.
+function makeStopMarker(latLng, stop) {
+  if (stop.has_bench && stop.bench_source !== "club" && stop.stop_id != null) {
+    const icon = L.divIcon({ className: "osm-map-marker", iconSize: [18, 18] });
+    return L.marker(latLng, { pane: "osm-amenities", icon, keyboard: false });
+  }
+  return L.circleMarker(latLng, { pane: stop.has_bench ? "benches" : "stops" });
 }
 
 function wireMarker(marker, stop) {
@@ -199,7 +205,7 @@ function createStopLayer(map, stops, benches, config) {
   for (const feature of [...stops.features, ...benches.features]) {
     const [lng, lat] = feature.geometry.coordinates;
     const props = feature.properties;
-    const marker = L.circleMarker([lat, lng], { pane: props.has_bench ? "benches" : "stops" });
+    const marker = makeStopMarker([lat, lng], props);
     marker.bindPopup(() => makePopup(props, config, popupContext), POPUP_OPTIONS);
     wireMarker(marker, props);
     markers.set(props.stop_id ?? props.bench_id, { marker, props });
@@ -213,10 +219,12 @@ function createStopLayer(map, stops, benches, config) {
         if (map.hasLayer(marker)) marker.remove();
         continue;
       }
-      const { radius, ...style } = stopStyle(props, scoring(props));
-      style.dashArray = inPlan ? "5 3" : null;
-      if (inPlan) { style.weight = 3; style.color = "#40205a"; }
-      marker.setStyle(style).setRadius(radius);
+      if (marker instanceof L.CircleMarker) {
+        const { radius, ...style } = stopStyle(props, scoring(props));
+        style.dashArray = inPlan ? "5 3" : null;
+        if (inPlan) { style.weight = 3; style.color = "#40205a"; }
+        marker.setStyle(style).setRadius(radius);
+      }
       if (!map.hasLayer(marker)) marker.addTo(map);
       if (marker.isPopupOpen()) refreshPopup(marker);
     }
@@ -271,6 +279,7 @@ function makeMap(config, routes, basemap) {
   }).addTo(map);
   map.createPane("routes").style.zIndex = 390;
   map.createPane("stops").style.zIndex = 410;
+  map.createPane("osm-amenities").style.zIndex = 419;
   map.createPane("benches").style.zIndex = 420;
   L.geoJSON(routes, { pane: "routes", style: ROUTE_STYLE, interactive: false }).addTo(map);
   return map;

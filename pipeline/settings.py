@@ -15,3 +15,7 @@ ACS_COLUMNS = {
     "B25044": [1, 3, 10],
     "B08301": [1, 10],
 }
+
+# Raw GTFS fields multiplied before percentile-ranking Impact.
+IMPACT_PRODUCT_INPUTS = ("weekday_trips", "peak_headway_min")
+IMPACT_PRODUCT_FIELD = "impact_trip_gap_product"
