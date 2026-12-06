@@ -1,0 +1,17 @@
+bench_id,bench_name,matched_stop_id,distance_m,nearest_stop_ids,flag
+r1_01,Plymouth/Murfin,85,23.7,85,
+r1_02,Washtenaw/Hill,576,1.24,576,
+r1_03,Packard/Hill,,136.56,676,no_stop_within_threshold
+r1_04,Dexter/Maple,1014,4.07,1014,
+r2_01,Washtenaw/South University,,33.09,527,no_stop_within_threshold
+r2_02,Pauline/Main,737,10.13,737,
+r2_03,Glen/Catherine,55,14.19,55,
+r2_04,Liberty/Stadium,,35.29,814,no_stop_within_threshold
+r2_05,Packard & Bellwood,,98.73,607,no_stop_within_threshold
+r2_06,Miller & Miner,,60.37,889,no_stop_within_threshold
+r3_01,Washtenaw/Stadium,570,0.58,570,
+r3_02,7th/Madison,982,2.11,982,
+r3_03,Packard/Dewey,674,0.7,674,
+r3_04,Plymouth/Commonwealth,481,2.24,481,
+r3_05,Dexter/Maple,880,6.63,880,
+r3_06,Jackson/Maple,861,3.49,861,

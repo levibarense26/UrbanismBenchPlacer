@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-83.741748, 42.272064]}, "properties": {"bench_id": "r1_03", "bench_name": "Packard and Hill", "bench_count": 1, "stop_id": null, "has_bench": true, "status_note": "Stop ID is missing due to the detour."}}]}

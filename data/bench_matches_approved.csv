@@ -1,0 +1,17 @@
+bench_id,bench_name,matched_stop_id,distance_m,nearest_stop_ids,flag,approved_stop_id,approval,approved_stop_code,approved_stop_name,bench_count,primary_service,primary_service_stop_code,latitude,longitude,status_note
+r1_01,Plymouth/Murfin,85,23.7,85,,84,manual_override,1222,Plymouth + Murfin,1,,,,,
+r1_02,Washtenaw/Hill,576,1.24,576,,576,manual_override,373,NB Washtenaw + Hill,1,,,,,
+r1_03,Packard and Hill,,136.56,676,no_stop_within_threshold,,active_no_stop_id,,,1,,,42.272064,-83.741748,Stop ID is missing due to the detour.
+r1_04,Dexter/Maple,1014,4.07,1014,,398,manual_override,1936,Dexter + Aldi,1,,,,,
+r2_01,Washtenaw/South University,,33.09,527,no_stop_within_threshold,527,manual_override,322,SB Washtenaw + S University,1,,,,,
+r2_02,Pauline/Main,737,10.13,737,,737,manual_override,580,Main + Keech,1,,,,,
+r2_03,Glen/Catherine,55,14.19,55,,55,manual_override,1153,Glen + Catherine,2,University of Michigan buses,M309,,,
+r2_04,Liberty/Stadium,,35.29,814,no_stop_within_threshold,814,manual_override,683,Stadium + Liberty,1,,,,,
+r2_05,Packard & Bellwood,,98.73,607,no_stop_within_threshold,654,manual_override,459,WB Packard + Bellwood,1,,,,,
+r2_06,Miller & Miner,,60.37,889,no_stop_within_threshold,889,manual_override,772,Miller Ave. + Brooks,1,,,,,
+r3_01,Washtenaw/Stadium,570,0.58,570,,570,manual_override,367,NB Washtenaw + 2350 Washtenaw,1,,,,,
+r3_02,7th/Madison,982,2.11,982,,982,manual_override,871,Madison + Sixth,1,,,,,
+r3_03,Packard/Dewey,674,0.7,674,,674,manual_override,484,Packard + Dewey + Wells,1,,,,,
+r3_04,Plymouth/Commonwealth,481,2.24,481,,481,manual_override,223,WB Plymouth + Commonwealth,1,,,,,
+r3_05,Dexter/Maple,880,6.63,880,,880,manual_override,762,Maple + Dexter,1,,,,,
+r3_06,Jackson/Maple,861,3.49,861,,861,manual_override,741,Maple + Jackson,1,,,,,
