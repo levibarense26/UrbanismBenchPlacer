@@ -121,3 +121,62 @@ The supplied numbers are TheRide public stop codes resolved to GTFS stop IDs aga
 ## Packard and Hill detour amendment
 
 R1_03 is an active bench at Packard and Hill. User-supplied latitude is 42.272064 and longitude is -83.741748. Stop ID is missing due to the detour. A separate WGS 84 bench point is provided in benches_unlinked.geojson for the site to render independently of scored TheRide stops. The inventory has 17 active benches at 16 locations, including the two benches at Glen + Catherine.
+## Stop join and scores
+
+- Stop rows: 1072
+- Stops without a unique Washtenaw polygon: none
+- Stops on multiple polygons, left unassigned: none
+- Zero-population block groups: 261614005001, 261614006003, 261614025002, 261614026012, 261614036005, 261614043001, 261614055002, 261614127003, 261614143002, 261614145004, 261614470003, 261614550006, 261619802001, 261619804001
+- Each input uses ascending average-tie ranks rescaled from 0 to 100. Longer headways rank higher. A sole non-null value ranks at 50.
+- Scores are null if either input is null. Correlations use pairwise complete rows.
+
+Null counts
+
+```
+stop_id                      0
+stop_name                    0
+weekday_trips                0
+peak_headway_min             6
+routes                       0
+GEOID                        0
+pct_65_plus                 54
+pct_disability              54
+pct_zero_vehicle            57
+pct_transit_commute         72
+pctl_pct_65_plus            54
+pctl_pct_disability         54
+need_score                  54
+pctl_weekday_trips           0
+pctl_peak_headway_min        6
+impact_score                 6
+pctl_pct_zero_vehicle       57
+pctl_pct_transit_commute    72
+equity_score                72
+```
+
+Pearson correlation
+
+```
+              need_score  impact_score  equity_score
+need_score         1.000         0.002        -0.207
+impact_score       0.002         1.000        -0.020
+equity_score      -0.207        -0.020         1.000
+```
+
+- Pairs above 0.8: none
+
+## Tier 2 Phase B stop fields
+
+Percentiles use full-precision source values, ascending average-tie ranks, and null propagation. Longer peak waits receive higher percentiles. The component scores export their exact means and the Tier 1 popup rounds them for display. Recomputed 3,216 stop-score slots with 0 mismatches, including nulls. Routes are distinct short names from boardable trips active in S1000304 on 2026-12-01 (service 3). No boardable stop-trip pairs lacked a route name. Null counts: pctl_pct_65_plus 54, pctl_pct_disability 54, pctl_weekday_trips 0, pctl_peak_headway_min 6, pctl_pct_zero_vehicle 57, pctl_pct_transit_commute 72, routes 0. Empty route arrays: 0. The two stop exports are byte-identical. Stop geometries, source values and bench assignments were verified against Tier 1.
+
+## OpenStreetMap bench audit
+
+Overpass snapshot timestamp 2026-12-06T15:53:36Z, source https://overpass-api.de/api/interpreter, SHA-256 57207192ad240a446734509eae3e13c1842bdf3b7345e74f9f3b177f0185cc0f. The saved JSON includes the query and full response. The query covers the stop bounding box with 0.001 degrees of padding. It retrieves standalone amenity=bench and bench=yes on bus stops, platforms, stop positions, or bus stations. Paths and relations use Overpass centers for proximity review. Distances are measured in EPSG:26917 with the existing 30 m threshold. The CSV includes every candidate pair, OSM links, reference tags, distance, and candidate count. A direct candidate requires bench=yes on a transit feature and an exact match between an OSM reference and the GTFS public stop code within 30 m. Standalone benches or transit features without a matching reference require location review. The snapshot contains 848 features. There are 111 candidate pairs for 85 distinct TheRide stops. 34 stops have new direct reference evidence, 0 already have a club bench, and 50 additional stops have proximity evidence only. No new flags have been applied. Missing OSM evidence is unknown and does not exclude a stop. Map data (c) OpenStreetMap contributors, ODbL.
+
+## Applied OpenStreetMap bench evidence
+
+User approved direct transit reference matches within the audit radius and proximity evidence within 10 m. Select direct evidence first, then the nearest qualifying OSM feature for each stop. The club flag takes precedence where both sources occur. Added 34 direct and 23 proximity-only TheRide flags. There are now 72 TheRide stops flagged and one coordinate-only club marker. The raw audit and separate approved CSV preserve source links. Scores, routes, stop geometry and the club inventory were verified unchanged.
+
+## OpenStreetMap shelter evidence
+
+Snapshot 2026-12-05T21:22:02Z from https://ovp.dresel.systems/api-na/interpreter. Reviewed amenity=shelter and transit shelter=yes or shelter=separate. Accepted direct references within 30 m and proximity within 10 m, excluding standalone shelters explicitly typed for another purpose. Proximity uses the reported point or the Overpass center for ways and relations. A shelter tag does not establish that seating exists. Approved 57 shelter stops, including 15 new exclusions ({'osm_shelter_proximity': 9, 'osm_shelter_direct': 6}). The exports flag 87 TheRide stops. Club benches are navy and OSM benches and shelters are white.

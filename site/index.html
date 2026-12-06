@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bench Placement Map | Michigan Urbanism</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+  <script defer src="decision-tools.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div><p class="organization">Michigan Urbanism</p><h1>Bench Placement Map</h1></div>
+    <button id="help-toggle" class="help-toggle" type="button" aria-label="How to read this map"
+      title="How to read this map" aria-controls="help-panel" aria-expanded="false">i</button>
+  </header>
+  <main>
+    <section id="help-panel" class="help-panel" hidden>
+      <h2>How to read this</h2><div id="help-copy"></div>
+    </section>
+    <p id="status" class="status" role="status">Loading map data…</p>
+    <div class="decision-layout" hidden>
+      <div id="decision-panels" class="decision-panels"></div>
+      <div class="map-shell">
+      <fieldset id="scores" class="panel score-panel">
+        <legend>Bench priority</legend>
+        <div id="score-options" class="score-options"></div>
+        <p id="score-description" aria-live="polite"></p>
+      </fieldset>
+      <div id="map" role="region" aria-label="TheRide bus stops and existing benches"></div>
+      <section id="map-legend" class="panel legend-panel" aria-label="Map legend"></section>
+      </div>
+    </div>
+    <div id="decision-live" class="visually-hidden" role="status" aria-live="polite"></div>
+    <noscript><p class="status">Enable JavaScript to view the bench placement map.</p></noscript>
+  </main>
+  <footer id="sources" class="page-footer"></footer>
+</body>
+</html>

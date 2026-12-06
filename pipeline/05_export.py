@@ -1,4 +1,5 @@
 """Export reviewed stops, GTFS route shapes, and website configuration."""
+import argparse
 import csv
 import json
 import math
@@ -38,25 +39,41 @@ def feature(kind, coordinates, properties):
     return {"type": "Feature", "geometry": {"type": kind, "coordinates": coordinates}, "properties": properties}
 
 
-def export_stops():
+def approved_osm_sources(filename, ids):
+    path = DATA / filename
+    rows = read_csv(path) if path.exists() else []
+    sources = {row["stop_id"]: row["evidence"] for row in rows}
+    if len(rows) != len(sources) or set(sources) - ids:
+        raise ValueError(f"Review duplicate or missing GTFS IDs in {filename}.")
+    return sources
+
+
+def export_stops(scored_path=RAW / "scored_stops_b25044.geojson"):
     approved = read_csv(DATA / "bench_matches_approved.csv")
     approved_ids = [row["approved_stop_id"] for row in approved
                     if row["approval"] not in ("inactive_detour", "active_no_stop_id")]
     if not all(approved_ids) or len(set(approved_ids)) != len(approved_ids):
         raise ValueError("Approved stop IDs must be present and unique.")
-    scored = json.loads((RAW / "scored_stops_b25044.geojson").read_text(encoding="utf-8"))
+    scored = json.loads(scored_path.read_text(encoding="utf-8"))
     ids = {item["properties"]["stop_id"] for item in scored["features"]}
     if missing := set(approved_ids) - ids:
         raise ValueError(f"Review approved IDs missing from the feed: {sorted(missing)}")
     bench_ids = set(approved_ids)
+    osm_sources = approved_osm_sources("osm_benches_approved.csv", ids)
+    shelters = approved_osm_sources("osm_shelters_approved.csv", ids)
     features = []
     for item in scored["features"]:
         row = item["properties"]
         props = {key: row[key] for key in ("stop_id", "stop_name", *SCORES, *VARIABLES)}
-        props["has_bench"] = row["stop_id"] in bench_ids
-        for key in (*SCORES, *(name for name in VARIABLES if name.startswith("pct_"))):
+        props.update({f"pctl_{key}": row[f"pctl_{key}"] for key in VARIABLES})
+        props["routes"] = row["routes"]
+        stop_id = row["stop_id"]
+        props["bench_source"] = "club" if stop_id in bench_ids else osm_sources.get(stop_id)
+        props["osm_shelter_source"] = shelters.get(stop_id)
+        props["has_bench"] = bool(props["bench_source"] or props["osm_shelter_source"])
+        for key in (name for name in VARIABLES if name.startswith("pct_")):
             if props[key] is not None:
-                props[key] = round(props[key]) if key in SCORES else round(props[key], 1)
+                props[key] = round(props[key], 1)
         features.append(feature("Point", item["geometry"]["coordinates"], props))
     return collection(features)
 
@@ -112,7 +129,9 @@ def make_config(stops, feed):
     span = max((max(lng) - min(lng)) / 360, mercator(max(lat)) - mercator(min(lat)))
     zoom = min(17, max(0, math.floor(math.log2(1 / span)))) if span else 17
     info = read_csv(feed / "feed_info.txt")[0]
+    decision_config = json.loads(Path(__file__).with_name("tier2_config.json").read_text(encoding="utf-8"))
     return {
+        **decision_config,
         "center": center, "zoom": zoom, "bounds": bounds, "default_score": "impact_score",
         "unlinked_benches_file": "benches_unlinked.geojson",
         "scores": {key: dict(label=label, description=description, variables=variables)
@@ -124,17 +143,25 @@ def make_config(stops, feed):
                          "disability_geography": "tract", "zero_vehicle_geography": "block group"},
         "sources": ["Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide",
                     "U.S. Census Bureau ACS 5-year estimates and cartographic boundaries",
-                    "Michigan Urbanism bench inventory"],
+                    "Michigan Urbanism bench inventory", "Bench evidence from OpenStreetMap contributors (ODbL)"],
         "help": ["Choose Need, Impact, or Equity to see how stops rank.",
                  "Scores use percentiles among stops in this dataset and should be read as relative rankings.",
                  "Select a stop to see its three scores and the underlying data.",
-                 "Black rings mark existing club benches, and hollow gray circles indicate missing scores."],
+                 "Dark navy markers show Michigan Urbanism benches. White markers show OpenStreetMap benches or shelters. Hollow gray circles indicate missing scores."],
     }
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scored", type=Path, default=RAW / "scored_stops_b25044.geojson")
+    parser.add_argument("--stops-only", type=Path, help="Export only stops to a new file")
+    args = parser.parse_args()
+    stops = export_stops(args.scored)
+    if args.stops_only:
+        with args.stops_only.open("x", encoding="utf-8") as stream:
+            json.dump(stops, stream, ensure_ascii=False, allow_nan=False)
+        return
     feed = RAW / "gtfs_S1000304"
-    stops = export_stops()
     routes = export_routes(feed)
     benches = export_unlinked_benches()
     config = make_config(stops, feed)

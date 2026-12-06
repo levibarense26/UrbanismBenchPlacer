@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -48,18 +49,21 @@ def departure_seconds(value):
 
 
 def weekday_visits(feed, services):
-    trip_ids = {row["trip_id"] for row in read_table(feed, "trips.txt")
-                if row["service_id"] in services}
-    if not trip_ids:
+    trip_routes = {row["trip_id"]: row["route_id"] for row in read_table(feed, "trips.txt")
+                   if row["service_id"] in services}
+    route_names = {row["route_id"]: row["route_short_name"].strip()
+                   for row in read_table(feed, "routes.txt")}
+    if not trip_routes:
         raise ValueError("The active services have no trips.")
-    if any(row["trip_id"] in trip_ids
+    if any(row["trip_id"] in trip_routes
            for row in read_table(feed, "frequencies.txt", optional=True)):
         raise ValueError("Active frequency-based trips require expansion before analysis.")
     visits = defaultdict(list)
     for row in read_table(feed, "stop_times.txt"):
-        if row["trip_id"] in trip_ids and row.get("pickup_type") != "1":
+        if row["trip_id"] in trip_routes and row.get("pickup_type") != "1":
             visits[row["stop_id"]].append(
-                (row["trip_id"], departure_seconds(row.get("departure_time")))
+                (row["trip_id"], departure_seconds(row.get("departure_time")),
+                 route_names.get(trip_routes[row["trip_id"]], ""))
             )
     return visits
 
@@ -69,9 +73,11 @@ def summarize_stops(feed, visits):
         if stop.get("location_type") not in (None, "", "0"):
             continue
         events = visits.get(stop["stop_id"], ())
-        departures = sorted(seconds for _, seconds in events if seconds is not None)
+        departures = sorted(seconds for _, seconds, _ in events if seconds is not None)
         result = {key: stop[key] for key in ("stop_id", "stop_name", "stop_lat", "stop_lon")}
-        result["weekday_trips"] = len({trip_id for trip_id, _ in events})
+        result["weekday_trips"] = len({trip_id for trip_id, _, _ in events})
+        result["routes"] = json.dumps(sorted({route for _, _, route in events if route}))
+        result["missing_route_names"] = len({trip for trip, _, route in events if not route})
         result["missing_departure_times"] = len(events) - len(departures)
         gap_counts = []
         gap_seconds = 0
@@ -101,6 +107,8 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    missing_names = sum(row["missing_route_names"] for row in rows)
+    print(f"Boardable stop-trip pairs without a route short name: {missing_names}")
     print(f"{args.service_date}: active services {', '.join(sorted(services))}; {len(rows)} stops")
 
 

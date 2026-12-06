@@ -5,3 +5,5 @@ venv/
 env/
 node_modules/
 .env
+
+/site/data/carto.local.json

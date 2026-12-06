@@ -1,0 +1,124 @@
+{
+  "tier2": {
+    "title": {
+      "scores": "Scores",
+      "filters": "Filters",
+      "ranked": "Ranked stops",
+      "plan": "Bench plan"
+    },
+    "mode": {
+      "single": "One score",
+      "blend": "Blend"
+    },
+    "equalWeight": 33,
+    "nearEqual": 0.08,
+    "weightMax": 100,
+    "limits": [
+      10,
+      20,
+      50
+    ],
+    "planCap": 50,
+    "focusZoom": 16,
+    "text": {
+      "reset": "Reset to equal",
+      "share": "{value}% of blend",
+      "blend": "Blended score",
+      "blendDescription": "Combine Need, Impact, and Equity using the shares below.",
+      "hide": "Hide stops with benches or shelters from results",
+      "context": "Benches and shelters stay on the map for context.",
+      "complete": "Only stops with complete data",
+      "routes": "Routes",
+      "routeHelp": "Select any routes to include stops served by at least one. Clear all selections to show every route.",
+      "clearFilters": "Clear filters",
+      "showing": "Showing {shown} of {total} stops.",
+      "excluded": "{count} stops excluded because of missing data.",
+      "limit": "Number of ranked stops",
+      "ties": "Ties are ordered by Impact score, then stop ID.",
+      "empty": "No stops match these filters with a score. Try clearing filters or choosing another score.",
+      "emptyWeights": "Raise at least one weight or reset to equal.",
+      "announce": "Showing {count} stops ranked by {label}. {shown} of {total} stops match your filters. {planned} stops in your plan.",
+      "why": "What drives this ranking",
+      "percentileHelp": "A percentile describes how a value compares with other stops in this dataset.",
+      "percentile": "At about the {value}th percentile among stops.",
+      "drivers": "Main drivers: {phrases}.",
+      "driverJoin": " and ",
+      "noDrivers": "There is no input data to explain this score.",
+      "unweighted": "Zero weight",
+      "noData": "No data",
+      "add": "Add to plan",
+      "remove": "Remove from plan",
+      "benchBlocked": "This stop already has a bench or mapped shelter.",
+      "filterBlocked": "This stop is outside the current filters.",
+      "cap": "The plan is limited to {cap} stops.",
+      "planEmpty": "No stops in the plan yet.",
+      "cost": "Cost per bench ($)",
+      "costHelp": "Enter your own cost for one bench in dollars.",
+      "costInvalid": "Enter a positive number for the cost per bench.",
+      "costEmpty": "Enter a cost per bench to see a total.",
+      "total": "Total cost: {total}",
+      "count": "Benches planned: {count} of {cap}.",
+      "clear": "Clear plan",
+      "confirm": "Confirm clear plan",
+      "cancel": "Cancel",
+      "resets": "Your plan resets when you reload the page.",
+      "metric": "{label}: plan {plan} · all stops {all}",
+      "mean": "{value} (n={count})",
+      "rankedLabel": "{rank}. {name} · {label} {value}",
+      "modeLabel": "Scoring mode",
+      "filtered": "Planned stop outside the current filters",
+      "routesNone": "All routes",
+      "routesSummary": "{count} routes selected",
+      "shelterBadge": "Mapped shelter",
+      "clubLegend": "Michigan Urbanism bench",
+      "osmLegend": "OpenStreetMap bench or shelter"
+    },
+    "defaultFilters": {
+      "hideBenched": true,
+      "routes": [],
+      "completeDataOnly": false
+    },
+    "driverHighThreshold": 50,
+    "benchSources": {
+      "club": "Bench source: Michigan Urbanism inventory.",
+      "osm_direct": "Bench source: OpenStreetMap lists a bench on a transit feature with this stop code.",
+      "osm_proximity": "Bench source: OpenStreetMap records a bench within 10 meters of this stop.",
+      "osm_shelter_direct": "Shelter source: OpenStreetMap lists a shelter on a transit feature with this stop code.",
+      "osm_shelter_proximity": "Shelter source: OpenStreetMap records a shelter within 10 meters of this stop."
+    }
+  },
+  "blendReadouts": {
+    "equal": "The scores are weighted about equally.",
+    "zero": "Raise at least one weight or reset to equal to see a blended score.",
+    "tie": "{labels} have the largest shares.",
+    "need_score": "Weighting Need most: areas with more older residents or residents with disabilities get more emphasis.",
+    "impact_score": "Weighting Impact most: stops with more weekday trips or longer peak waits get more emphasis.",
+    "equity_score": "Weighting Equity most: areas with more car-free households or transit commuters get more emphasis."
+  },
+  "driverPhrases": {
+    "pct_65_plus": {
+      "high": "a larger share of nearby residents are 65 or older",
+      "low": "a smaller share of nearby residents are 65 or older"
+    },
+    "pct_disability": {
+      "high": "a larger share of nearby residents have a disability",
+      "low": "a smaller share of nearby residents have a disability"
+    },
+    "weekday_trips": {
+      "high": "many weekday trips serve this stop",
+      "low": "few weekday trips serve this stop"
+    },
+    "peak_headway_min": {
+      "high": "peak departures have longer gaps",
+      "low": "peak departures have shorter gaps"
+    },
+    "pct_zero_vehicle": {
+      "high": "more nearby households have no vehicle",
+      "low": "fewer nearby households have no vehicle"
+    },
+    "pct_transit_commute": {
+      "high": "more nearby workers commute by transit",
+      "low": "fewer nearby workers commute by transit"
+    }
+  }
+}

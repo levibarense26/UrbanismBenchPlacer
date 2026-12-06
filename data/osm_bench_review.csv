@@ -1,0 +1,112 @@
+osm_url,osm_type,osm_id,source,osm_name,osm_refs,osm_lat,osm_lon,stop_id,stop_code,stop_name,distance_m,nearby_stop_count,proximity_rank,club_bench,evidence
+https://www.openstreetmap.org/node/560921098,node,560921098,transit_bench_yes,Shapiro Library,"{""ref"": ""C202""}",42.27509,-83.7376018,1108,1695,SU + Tappan,15.06,1,1,False,check_location
+https://www.openstreetmap.org/node/560921099,node,560921099,transit_bench_yes,S University + State,"{""ref"": ""1287""}",42.2750155,-83.740135,1102,1287,South U + State,3.66,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/955598505,node,955598505,transit_bench_yes,AAATA 1729 and UMICH N429,"{""ref:aaata"": ""1719"", ""ref:umich"": ""N429""}",42.2957379,-83.7072031,296,1719,Hubbard + Hayward,2.97,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/955598823,node,955598823,transit_bench_yes,Pierpont Commons - Bonisteel Inbound,"{""ref"": ""N553""}",42.2904503,-83.7180979,294,1714,Bonisteel + Murfin,24.69,1,1,False,check_location
+https://www.openstreetmap.org/node/955598825,node,955598825,transit_bench_yes,Art & Architechture,"{""ref"": ""N552""}",42.2901821,-83.7166559,202,1523,Bonisteel + Murfin,8.59,1,1,False,check_location
+https://www.openstreetmap.org/node/957642622,node,957642622,transit_bench_yes,FXB Inbound,"{""ref"": ""N405""}",42.2935758,-83.7126581,211,1550,Beal + Hayward,6.85,2,1,False,check_location
+https://www.openstreetmap.org/node/957642622,node,957642622,transit_bench_yes,FXB Inbound,"{""ref"": ""N405""}",42.2935758,-83.7126581,212,1552,Beal + Hayward,18.98,2,2,False,check_location
+https://www.openstreetmap.org/node/1458141596,node,1458141596,transit_bench_yes,Cardiovascular Center,"{""ref"": ""M303""}",42.281972,-83.7309763,578,375,NB Observatory + Ann,0.6,2,1,False,check_location
+https://www.openstreetmap.org/node/1458141596,node,1458141596,transit_bench_yes,Cardiovascular Center,"{""ref"": ""M303""}",42.281972,-83.7309763,526,320,SB Observatory + Ann,21.54,2,2,False,check_location
+https://www.openstreetmap.org/node/1458141597,node,1458141597,transit_bench_yes,U-M Hospital,"{""ref"": ""M304""}",42.2819898,-83.7312526,526,320,SB Observatory + Ann,12.29,2,1,False,check_location
+https://www.openstreetmap.org/node/1458141597,node,1458141597,transit_bench_yes,U-M Hospital,"{""ref"": ""M304""}",42.2819898,-83.7312526,578,375,NB Observatory + Ann,22.35,2,2,False,check_location
+https://www.openstreetmap.org/node/1586565353,node,1586565353,transit_bench_yes,Miller P&R Lot,{},42.298587,-83.7880628,312,1759,Miller Rd Park + Ride,6.8,1,1,False,check_location
+https://www.openstreetmap.org/node/2343835890,node,2343835890,transit_bench_yes,Plymouth Rd. Park & Ride Lot,{},42.305989,-83.688494,378,1902,Plymouth Park + Ride,14.72,1,1,False,check_location
+https://www.openstreetmap.org/node/2343844176,node,2343844176,transit_bench_yes,Green Road Park & Ride Lot,{},42.3002326,-83.6931972,165,1455,Green Rd Park n Ride,5.88,1,1,False,check_location
+https://www.openstreetmap.org/node/2738679176,node,2738679176,transit_bench_yes,Meijer on Carpenter Rd,"{""ref"": ""420""}",42.2329797,-83.6779574,617,420,Meijer + Carpenter Rd,13.44,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/2758637984,node,2758637984,transit_bench_yes,Michigan League,"{""ref"": ""C208""}",42.2784612,-83.7386645,307,1743,Ingalls Mall,6.46,1,1,False,check_location
+https://www.openstreetmap.org/node/2758637998,node,2758637998,transit_bench_yes,Michigan Union,"{""ref"": ""488""}",42.2753258,-83.7406178,583,381,SB State + Michigan Union,15.15,1,1,False,check_location
+https://www.openstreetmap.org/node/3142153830,node,3142153830,transit_bench_yes,,{},42.2989969,-83.7176181,485,228,WB Plymouth + Bishop,6.05,1,1,False,check_location
+https://www.openstreetmap.org/node/3257649173,node,3257649173,transit_bench_yes,Stone School + Eisenhower (towards BTC),"{""ref"": ""474""}",42.2433206,-83.7197266,595,395,SB Stone School + Eisenhower,18.29,1,1,False,check_location
+https://www.openstreetmap.org/node/3257651171,node,3257651171,transit_bench_yes,Stone School + Eisenhower (towards YTC),"{""ref"": ""395""}",42.2432574,-83.7199474,595,395,SB Stone School + Eisenhower,1.35,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3509089943,node,3509089943,transit_bench_yes,AAATA 600,"{""ref"": ""600""}",42.2446255,-83.7116587,749,600,Packard + Hikone,14.2,2,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3509089943,node,3509089943,transit_bench_yes,AAATA 600,"{""ref"": ""600""}",42.2446255,-83.7116587,782,647,Packard + Buhr Park Entrance,29.15,2,2,False,check_location
+https://www.openstreetmap.org/node/3509089945,node,3509089945,transit_bench_yes,AAATA 648,"{""ref"": ""648""}",42.244317,-83.717425,783,648,Eisenhower + Homestead Commons,27.43,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3509089952,node,3509089952,transit_bench_yes,AAATA 504,"{""ref"": ""504"", ""ref:aaata"": ""504""}",42.2441956,-83.7362291,691,504,Eisenhower + Boardwalk,15.45,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3509099191,node,3509099191,transit_bench_yes,Briarwood Mall,"{""ref"": ""1944"", ""ref:aaata"": ""1944""}",42.2399663,-83.7486801,403,1944,Briarwood Mall - Main Stop,6.26,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3509111941,node,3509111941,transit_bench_yes,Packard + Platt (toward Ann Arbor),"{""ref"": ""460""}",42.2444899,-83.7002735,655,460,SB Platt + Packard,3.03,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3509111947,node,3509111947,transit_bench_yes,Packard + Carpenter (towards Ann Arbor),"{""ref"": ""455""}",42.245636,-83.681571,650,455,WB Packard + Carpenter,0.78,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3894222073,node,3894222073,transit_bench_yes,Stone School Rd + Stone School Cir (towards BTC),"{""ref"": ""470""}",42.2342452,-83.7195054,663,470,Stone School  + Stone School Cir,7.94,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3894222074,node,3894222074,transit_bench_yes,Stone School + Pheasant Run (towards YTC),"{""ref"": ""398""}",42.2350469,-83.7200132,598,398,SB Stone School + Pheasant Run,2.26,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3894222076,node,3894222076,transit_bench_yes,Clinton Park (towards BTC),"{""ref"": ""472""}",42.239559,-83.7198524,664,472,Stone School + Birch Hol,6.53,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3908756605,node,3908756605,transit_bench_yes,#4,"{""ref"": ""4""}",42.2574538,-83.6997488,536,332,EB Washtenaw + Platt,3.16,1,1,False,check_location
+https://www.openstreetmap.org/node/3922612153,node,3922612153,transit_bench_yes,AAATA 559,"{""ref"": ""559"", ""ref:aaata"": ""559""}",42.2438397,-83.7367954,717,559,Eisenhower + Boardwalk,10.55,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/3936436702,node,3936436702,transit_bench_yes,Washtenaw + Pittsfield,"{""ref"": ""1883"", ""ref:aaata"": ""1883""}",42.2557745,-83.6896484,371,1883,Washtenaw + Pittsfield,1.05,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/4200368786,node,4200368786,transit_bench_yes,,{},42.2980478,-83.7209226,85,1223,Plymouth + Murfin,18.58,1,1,False,check_location
+https://www.openstreetmap.org/node/4200368787,node,4200368787,transit_bench_yes,,{},42.2978133,-83.7208101,85,1223,Plymouth + Murfin,22.08,1,1,False,check_location
+https://www.openstreetmap.org/node/4583459694,node,4583459694,transit_bench_yes,Packard + Pine Valley (towards BTC),"{""ref"": ""477""}",42.2519949,-83.7233206,668,477,Packard + Pine Valley,7.32,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/4598137000,node,4598137000,transit_bench_yes,,"{""ref"": ""996-0400""}",42.2831636,-83.7473796,893,776,Catherine + Fourth,8.73,2,1,False,check_location
+https://www.openstreetmap.org/node/4598137000,node,4598137000,transit_bench_yes,,"{""ref"": ""996-0400""}",42.2831636,-83.7473796,845,724,Catherine. + Fourth,19.42,2,2,False,check_location
+https://www.openstreetmap.org/node/4763192101,node,4763192101,transit_bench_yes,Meijer Saline South Side,{},42.2390514,-83.7674299,237,1591,Meijer Saline South Side,20.42,1,1,False,check_location
+https://www.openstreetmap.org/node/4839341207,node,4839341207,transit_bench_yes,Lurie Terrace,"{""ref"": ""695""}",42.2816839,-83.7541867,826,695,Huron  + Chapin,6.71,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/4839341208,node,4839341208,transit_bench_yes,Lurie Terrace,{},42.2815095,-83.7535574,841,720,Huron + Third,24.9,1,1,False,check_location
+https://www.openstreetmap.org/node/4933284063,node,4933284063,transit_bench_yes,Law School,"{""ref"": ""382""}",42.2731151,-83.7407502,584,382,SB State + Monroe,6.85,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/4959186997,node,4959186997,transit_bench_yes,Virnankay + Pauline,{},42.2679552,-83.7703539,817,686,Pauline + Stadium,6.99,2,1,False,check_location
+https://www.openstreetmap.org/node/4959186997,node,4959186997,transit_bench_yes,Virnankay + Pauline,{},42.2679552,-83.7703539,803,671,Pauline + Virnankay,15.71,2,2,False,check_location
+https://www.openstreetmap.org/node/5012400984,node,5012400984,transit_bench_yes,,"{""ref"": ""1881""}",42.2769866,-83.7335628,370,1881,Washtenaw + Geddes,8.44,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/5177096391,node,5177096391,transit_bench_yes,Ellsworth + Stone School (towards YTC),"{""ref"": ""400""}",42.2297269,-83.7181485,600,400,EB Ellsworth + Stone School,0.91,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/5177408625,node,5177408625,transit_bench_yes,Ellsworth + Braeburn (towards YTC),"{""ref"": ""403""}",42.2300903,-83.7068349,603,403,EB Ellsworth + Braeburn,1.74,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/5246241617,node,5246241617,transit_bench_yes,Platt + Williamsburg (towards Ypsilanti),"{""ref"": ""406"", ""ref:signed"": ""no""}",42.2359241,-83.6998303,604,406,NB Platt + Williamsburg,4.28,2,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/5246241617,node,5246241617,transit_bench_yes,Platt + Williamsburg (towards Ypsilanti),"{""ref"": ""406"", ""ref:signed"": ""no""}",42.2359241,-83.6998303,658,463,Platt + Williamsburg,17.95,2,2,False,check_location
+https://www.openstreetmap.org/node/5246312651,node,5246312651,transit_bench_yes,Platt & Redwood (towards Ypsilanti),"{""ref"": ""408""}",42.2423967,-83.699951,606,408,NB Platt + Redwood,1.39,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/5634014345,node,5634014345,standalone_bench,,{},42.2695469,-83.7395482,585,383,SB Packard + Arch,19.72,1,1,False,check_location
+https://www.openstreetmap.org/node/5634014346,node,5634014346,standalone_bench,,{},42.2695282,-83.73943,585,383,SB Packard + Arch,13.49,1,1,False,check_location
+https://www.openstreetmap.org/node/5634014347,node,5634014347,standalone_bench,,{},42.2694412,-83.7394418,585,383,SB Packard + Arch,22.45,1,1,False,check_location
+https://www.openstreetmap.org/node/5634014348,node,5634014348,standalone_bench,,{},42.2694546,-83.7395766,585,383,SB Packard + Arch,27.65,1,1,False,check_location
+https://www.openstreetmap.org/node/5636482250,node,5636482250,standalone_bench,,{},42.2796501,-83.7460416,1597,2272,SB Fifth Av + Washington (2),14.86,2,1,False,check_location
+https://www.openstreetmap.org/node/5636482250,node,5636482250,standalone_bench,,{},42.2796501,-83.7460416,1598,2273,SB Fifth + Liberty (1),15.53,2,2,False,check_location
+https://www.openstreetmap.org/node/5726893263,node,5726893263,standalone_bench,,{},42.2754367,-83.7404681,583,381,SB State + Michigan Union,27.35,1,1,False,check_location
+https://www.openstreetmap.org/node/5726893266,node,5726893266,standalone_bench,,{},42.2753899,-83.7404698,583,381,SB State + Michigan Union,26.39,1,1,False,check_location
+https://www.openstreetmap.org/node/5734325382,node,5734325382,standalone_bench,,{},42.2753082,-83.7405607,583,381,SB State + Michigan Union,20.25,1,1,False,check_location
+https://www.openstreetmap.org/node/5734325384,node,5734325384,standalone_bench,,{},42.2752661,-83.74056,583,381,SB State + Michigan Union,22.44,1,1,False,check_location
+https://www.openstreetmap.org/node/5763980405,node,5763980405,transit_bench_yes,University Hospital (Taubman),"{""ref"": ""M316""}",42.2840287,-83.7273375,489,239,SB E Medical Ctr Dr + U-M Taubman Ctr,2.48,1,1,False,check_location
+https://www.openstreetmap.org/node/5763980406,node,5763980406,transit_bench_yes,University Hospital (Mott),"{""ref"": ""M314""}",42.28152,-83.7289877,490,240,WB E Medical Ctr Dr + E Hospital Dr,4.22,1,1,False,check_location
+https://www.openstreetmap.org/node/5896935639,node,5896935639,transit_bench_yes,UMICH N432,"{""ref:umich"": ""N432""}",42.2953953,-83.7077076,278,1691,Haywood + Hubbard,18.74,1,1,False,check_location
+https://www.openstreetmap.org/node/5939844873,node,5939844873,transit_bench_yes,Ellsworth + Braeburn (towards BTC),"{""ref"": ""466""}",42.2302687,-83.7069641,660,466,Ellsworth + Braeburn,14.52,2,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/5939844873,node,5939844873,transit_bench_yes,Ellsworth + Braeburn (towards BTC),"{""ref"": ""466""}",42.2302687,-83.7069641,603,403,EB Ellsworth + Braeburn,21.77,2,2,False,check_location
+https://www.openstreetmap.org/node/6010983907,node,6010983907,transit_bench_yes,Plymouth + Barton,{},42.2962168,-83.7309225,83,1221,Plymouth + Barton,8.46,1,1,False,check_location
+https://www.openstreetmap.org/node/6265091679,node,6265091679,transit_bench_yes,Carpenter + Couchville (Northbound),"{""ref"": ""422""}",42.2393433,-83.6801259,619,422,NB Carpenter Rd + Carpenter Place,1.18,2,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/6265091679,node,6265091679,transit_bench_yes,Carpenter + Couchville (Northbound),"{""ref"": ""422""}",42.2393433,-83.6801259,614,417,SB Carpenter Rd + Carpenter Place,23.53,2,2,False,check_location
+https://www.openstreetmap.org/node/6790491150,node,6790491150,transit_bench_yes,,"{""ref"": ""3, 66""}",42.2875618,-83.7178489,521,308,WB Fuller + Bonisteel,13.35,2,1,False,check_location
+https://www.openstreetmap.org/node/6790491150,node,6790491150,transit_bench_yes,,"{""ref"": ""3, 66""}",42.2875618,-83.7178489,168,1458,Fuller + Fuller CT,24.05,2,2,False,check_location
+https://www.openstreetmap.org/node/9414052275,node,9414052275,transit_bench_yes,,"{""ref"": ""M313""}",42.2813291,-83.7280873,353,185,EB E Medical Ctr Dr + E Hospital Dr,8.66,1,1,False,check_location
+https://www.openstreetmap.org/node/9416654027,node,9416654027,transit_bench_yes,University Hospital (Taubman),"{""ref"": ""M315""}",42.2838504,-83.7269183,355,186,NB E Medical Ctr Dr + U-M Taubman Ctr,11.88,1,1,False,check_location
+https://www.openstreetmap.org/node/9435266256,node,9435266256,transit_bench_yes,,{},42.2834706,-83.7356106,55,1153,Glen + Catherine,9.54,1,1,True,check_location
+https://www.openstreetmap.org/node/9566449071,node,9566449071,transit_bench_yes,Carpenter + Carpenter Place (Southbound),"{""ref"": ""417""}",42.2393623,-83.6804847,614,417,SB Carpenter Rd + Carpenter Place,7.89,2,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/9566449071,node,9566449071,transit_bench_yes,Carpenter + Carpenter Place (Southbound),"{""ref"": ""417""}",42.2393623,-83.6804847,619,422,NB Carpenter Rd + Carpenter Place,28.98,2,2,False,check_location
+https://www.openstreetmap.org/node/9755328810,node,9755328810,standalone_bench,,{},42.2461749,-83.609898,1040,968,Cross + River,28.22,1,1,False,check_location
+https://www.openstreetmap.org/node/9755359143,node,9755359143,standalone_bench,,{},42.2461146,-83.6098954,1040,968,Cross + River,21.52,1,1,False,check_location
+https://www.openstreetmap.org/node/9820975123,node,9820975123,transit_bench_yes,,{},42.2616601,-83.6665807,1559,2250,WCC Service Dr + WCC South Side,19.87,2,1,False,check_location
+https://www.openstreetmap.org/node/9820975123,node,9820975123,transit_bench_yes,,{},42.2616601,-83.6665807,407,1951,WCC South Side,22.76,2,2,False,check_location
+https://www.openstreetmap.org/node/9863081086,node,9863081086,transit_bench_yes,Huron High School,"{""ref"": ""1861"", ""ref:aaata"": ""1861""}",42.2837797,-83.7015653,357,1861,Huron Pkwy + HHS,14.64,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/9863081109,node,9863081109,transit_bench_yes,Huron High School,"{""ref"": ""305"", ""ref:aaata"": ""305""}",42.2841709,-83.7012476,519,305,NB Huron Pkwy + Huron High School,4.41,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/9878273940,node,9878273940,transit_bench_yes,Nixon + Plymouth,"{""ref"": ""1350""}",42.3039166,-83.7074069,116,1350,Nixon + Plymouth,18.57,2,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/9878273940,node,9878273940,transit_bench_yes,Nixon + Plymouth,"{""ref"": ""1350""}",42.3039166,-83.7074069,399,194,NB Nixon + Plymouth Mall/Traver Village,19.63,2,2,False,check_location
+https://www.openstreetmap.org/node/9878273941,node,9878273941,transit_bench_yes,Nixon + Plymouth,"{""ref"": ""194""}",42.3039799,-83.7072053,399,194,NB Nixon + Plymouth Mall/Traver Village,2.36,2,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/9878273941,node,9878273941,transit_bench_yes,Nixon + Plymouth,"{""ref"": ""194""}",42.3039799,-83.7072053,116,1350,Nixon + Plymouth,27.97,2,2,False,check_location
+https://www.openstreetmap.org/node/9878273943,node,9878273943,standalone_bench,,{},42.2868988,-83.7439699,305,173,SB Beakes + Summit,2.72,1,1,False,check_location
+https://www.openstreetmap.org/node/10859169456,node,10859169456,standalone_bench,,{},42.2951549,-83.7029323,292,1712,Hubbard + Huron Parkway,14.35,1,1,False,check_location
+https://www.openstreetmap.org/node/10859169457,node,10859169457,transit_bench_yes,AAATA 1712 and UMICH N433,"{""ref:aaata"": ""1712"", ""ref:umich"": ""N433""}",42.2951598,-83.7029585,292,1712,Hubbard + Huron Parkway,12.48,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/11829364112,node,11829364112,transit_bench_yes,N446: NCRC,"{""ref"": ""N446""}",42.3010606,-83.705754,1589,2264,S- U-M NCRC building 18,7.44,1,1,False,check_location
+https://www.openstreetmap.org/node/11880142534,node,11880142534,standalone_bench,,{},42.2901619,-83.7168369,202,1523,Bonisteel + Murfin,23.48,1,1,False,check_location
+https://www.openstreetmap.org/node/11880142535,node,11880142535,standalone_bench,,{},42.2900973,-83.7167033,202,1523,Bonisteel + Murfin,17.49,1,1,False,check_location
+https://www.openstreetmap.org/node/11880151475,node,11880151475,standalone_bench,,{},42.2905041,-83.7138914,219,1571,Bonisteel + Beal,22.26,1,1,False,check_location
+https://www.openstreetmap.org/node/11913696018,node,11913696018,standalone_bench,,{},42.2904594,-83.7179817,294,1714,Bonisteel + Murfin,15.24,1,1,False,check_location
+https://www.openstreetmap.org/node/11913711235,node,11913711235,standalone_bench,,{},42.2904539,-83.7176878,294,1714,Bonisteel + Murfin,9.32,1,1,False,check_location
+https://www.openstreetmap.org/node/12185186597,node,12185186597,transit_bench_yes,Fuller Rd at Lot NC-78 Mitchell Field (1),"{""ref"": ""N450""}",42.2873083,-83.7227106,498,254,EB Fuller + Cedar Bend,3.03,2,1,False,check_location
+https://www.openstreetmap.org/node/12185186597,node,12185186597,transit_bench_yes,Fuller Rd at Lot NC-78 Mitchell Field (1),"{""ref"": ""N450""}",42.2873083,-83.7227106,271,1682,Fuller + UM Park + Ride,18.29,2,2,False,check_location
+https://www.openstreetmap.org/node/12185209785,node,12185209785,transit_bench_yes,Glen/Catherine Outbound,"{""ref"": ""M309""}",42.2834779,-83.7356114,55,1153,Glen + Catherine,10.31,1,1,True,check_location
+https://www.openstreetmap.org/node/12185235001,node,12185235001,transit_bench_yes,Central Campus Transit Center: Chemistry,"{""ref"": ""C250""}",42.2777494,-83.7349535,97,1285,Geddes + CCTC,3.29,2,1,False,check_location
+https://www.openstreetmap.org/node/12185235001,node,12185235001,transit_bench_yes,Central Campus Transit Center: Chemistry,"{""ref"": ""C250""}",42.2777494,-83.7349535,321,1776,Geddes + CCTC,30.0,2,2,False,check_location
+https://www.openstreetmap.org/node/12726519825,node,12726519825,transit_bench_yes,,"{""ref"": ""470""}",42.234265,-83.7195039,663,470,Stone School  + Stone School Cir,8.9,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/13175930402,node,13175930402,transit_bench_yes,,"{""ref"": ""AAATA 227""}",42.3004162,-83.7147,484,227,WB Plymouth + Beal,9.68,1,1,False,check_location
+https://www.openstreetmap.org/node/13228533393,node,13228533393,standalone_bench,,{},42.2815033,-83.7454313,62,1164,S - Huron east of 5th,23.77,1,1,False,check_location
+https://www.openstreetmap.org/node/13270958642,node,13270958642,transit_bench_yes,,{},42.2810206,-83.7461256,495,248,SB Fifth Av + Huron,0.96,1,1,False,check_location
+https://www.openstreetmap.org/node/13283443447,node,13283443447,transit_bench_yes,"Michigan Union, South U","{""ref"": ""C201""}",42.2750153,-83.7401274,1102,1287,South U + State,3.28,1,1,False,check_location
+https://www.openstreetmap.org/node/13600541599,node,13600541599,standalone_bench,,{},42.2904576,-83.7180823,294,1714,Bonisteel + Murfin,23.46,1,1,False,check_location
+https://www.openstreetmap.org/node/13621012008,node,13621012008,transit_bench_yes,,"{""ref"": ""201""}",42.2985357,-83.692687,453,201,SB Green + Green Brier,17.12,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/13621046179,node,13621046179,transit_bench_yes,AAATA 362,"{""ref"": ""362"", ""ref:aaata"": ""362""}",42.2571984,-83.6973163,565,362,WB Washtenaw + Huron Pkwy,1.79,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/13621440848,node,13621440848,standalone_bench,,{},42.244835,-83.6614828,626,430,EB Packard + Golfside,3.12,2,1,False,check_location
+https://www.openstreetmap.org/node/13621440848,node,13621440848,standalone_bench,,{},42.244835,-83.6614828,645,450,WB Packard + Golfside,27.77,2,2,False,check_location
+https://www.openstreetmap.org/node/13706935744,node,13706935744,transit_bench_yes,AAATA 333,"{""ref"": ""333"", ""ref:aaata"": ""333""}",42.2564893,-83.6950748,537,333,EB Washtenaw + Huron Pkwy,4.88,1,1,False,matched_transit_ref
+https://www.openstreetmap.org/node/13918301117,node,13918301117,transit_bench_yes,,{},42.2988928,-83.6924788,479,220,NB Green + Green Brier,2.1,1,1,False,check_location

@@ -1,4 +1,6 @@
 """Join the weekday stops to ACS geographies and calculate priority scores."""
+import argparse
+import json
 from itertools import combinations
 from pathlib import Path
 
@@ -22,12 +24,13 @@ FIELDS = {
 }
 
 
-def read_stops():
-    frame = pd.read_csv(RAW / "gtfs_weekday_stops.csv", dtype={"stop_id": str})
+def read_stops(path):
+    frame = pd.read_csv(path, dtype={"stop_id": str})
+    frame["routes"] = frame["routes"].map(json.loads)
     if not frame.stop_lon.between(-180, 180).all() or not frame.stop_lat.between(-90, 90).all():
         raise ValueError("Review stop coordinates before joining.")
     point = gpd.points_from_xy(frame.stop_lon, frame.stop_lat)
-    columns = ["stop_id", "stop_name", "weekday_trips", "peak_headway_min"]
+    columns = ["stop_id", "stop_name", "weekday_trips", "peak_headway_min", "routes"]
     return gpd.GeoDataFrame(frame[columns], geometry=point, crs=4326)
 
 
@@ -78,6 +81,8 @@ def score(stops):
         percentiles = 100 * (ranks - 1).div((count - 1).where(count.gt(1)))
         for field in count[count.eq(1)].index:
             percentiles[field] = ranks[field] * 50
+        for field in fields:
+            stops[f"pctl_{field}"] = percentiles[field]
         stops[label] = percentiles.mean(axis=1, skipna=False)
 
 
@@ -104,10 +109,14 @@ def write_report(stops, ambiguous, zero_groups):
 
 
 def main():
-    path = RAW / "scored_stops_b25044.geojson"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stops", type=Path, default=RAW / "gtfs_weekday_stops.csv")
+    parser.add_argument("--output", type=Path, default=RAW / "scored_stops_b25044.geojson")
+    args = parser.parse_args()
+    path = args.output
     if path.exists():
         raise FileExistsError(path)
-    stops, ambiguous = join_polygons(read_stops())
+    stops, ambiguous = join_polygons(read_stops(args.stops))
     zero_groups = join_census(stops)
     score(stops)
     with path.open("x", encoding="utf-8") as stream:

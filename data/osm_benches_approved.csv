@@ -1,0 +1,59 @@
+stop_id,stop_code,stop_name,evidence,osm_url,distance_m,club_bench
+1102,1287,South U + State,osm_direct,https://www.openstreetmap.org/node/560921099,3.66,False
+116,1350,Nixon + Plymouth,osm_direct,https://www.openstreetmap.org/node/9878273940,18.57,False
+1589,2264,S- U-M NCRC building 18,osm_proximity,https://www.openstreetmap.org/node/11829364112,7.44,False
+165,1455,Green Rd Park n Ride,osm_proximity,https://www.openstreetmap.org/node/2343844176,5.88,False
+202,1523,Bonisteel + Murfin,osm_proximity,https://www.openstreetmap.org/node/955598825,8.59,False
+211,1550,Beal + Hayward,osm_proximity,https://www.openstreetmap.org/node/957642622,6.85,False
+292,1712,Hubbard + Huron Parkway,osm_direct,https://www.openstreetmap.org/node/10859169457,12.48,False
+294,1714,Bonisteel + Murfin,osm_proximity,https://www.openstreetmap.org/node/11913711235,9.32,False
+296,1719,Hubbard + Hayward,osm_direct,https://www.openstreetmap.org/node/955598505,2.97,False
+305,173,SB Beakes + Summit,osm_proximity,https://www.openstreetmap.org/node/9878273943,2.72,False
+307,1743,Ingalls Mall,osm_proximity,https://www.openstreetmap.org/node/2758637984,6.46,False
+312,1759,Miller Rd Park + Ride,osm_proximity,https://www.openstreetmap.org/node/1586565353,6.8,False
+353,185,EB E Medical Ctr Dr + E Hospital Dr,osm_proximity,https://www.openstreetmap.org/node/9414052275,8.66,False
+357,1861,Huron Pkwy + HHS,osm_direct,https://www.openstreetmap.org/node/9863081086,14.64,False
+370,1881,Washtenaw + Geddes,osm_direct,https://www.openstreetmap.org/node/5012400984,8.44,False
+371,1883,Washtenaw + Pittsfield,osm_direct,https://www.openstreetmap.org/node/3936436702,1.05,False
+399,194,NB Nixon + Plymouth Mall/Traver Village,osm_direct,https://www.openstreetmap.org/node/9878273941,2.36,False
+403,1944,Briarwood Mall - Main Stop,osm_direct,https://www.openstreetmap.org/node/3509099191,6.26,False
+453,201,SB Green + Green Brier,osm_direct,https://www.openstreetmap.org/node/13621012008,17.12,False
+479,220,NB Green + Green Brier,osm_proximity,https://www.openstreetmap.org/node/13918301117,2.1,False
+484,227,WB Plymouth + Beal,osm_proximity,https://www.openstreetmap.org/node/13175930402,9.68,False
+485,228,WB Plymouth + Bishop,osm_proximity,https://www.openstreetmap.org/node/3142153830,6.05,False
+489,239,SB E Medical Ctr Dr + U-M Taubman Ctr,osm_proximity,https://www.openstreetmap.org/node/5763980405,2.48,False
+490,240,WB E Medical Ctr Dr + E Hospital Dr,osm_proximity,https://www.openstreetmap.org/node/5763980406,4.22,False
+495,248,SB Fifth Av + Huron,osm_proximity,https://www.openstreetmap.org/node/13270958642,0.96,False
+498,254,EB Fuller + Cedar Bend,osm_proximity,https://www.openstreetmap.org/node/12185186597,3.03,False
+519,305,NB Huron Pkwy + Huron High School,osm_direct,https://www.openstreetmap.org/node/9863081109,4.41,False
+536,332,EB Washtenaw + Platt,osm_proximity,https://www.openstreetmap.org/node/3908756605,3.16,False
+537,333,EB Washtenaw + Huron Pkwy,osm_direct,https://www.openstreetmap.org/node/13706935744,4.88,False
+55,1153,Glen + Catherine,osm_proximity,https://www.openstreetmap.org/node/9435266256,9.54,True
+565,362,WB Washtenaw + Huron Pkwy,osm_direct,https://www.openstreetmap.org/node/13621046179,1.79,False
+578,375,NB Observatory + Ann,osm_proximity,https://www.openstreetmap.org/node/1458141596,0.6,False
+584,382,SB State + Monroe,osm_direct,https://www.openstreetmap.org/node/4933284063,6.85,False
+595,395,SB Stone School + Eisenhower,osm_direct,https://www.openstreetmap.org/node/3257651171,1.35,False
+598,398,SB Stone School + Pheasant Run,osm_direct,https://www.openstreetmap.org/node/3894222074,2.26,False
+600,400,EB Ellsworth + Stone School,osm_direct,https://www.openstreetmap.org/node/5177096391,0.91,False
+603,403,EB Ellsworth + Braeburn,osm_direct,https://www.openstreetmap.org/node/5177408625,1.74,False
+604,406,NB Platt + Williamsburg,osm_direct,https://www.openstreetmap.org/node/5246241617,4.28,False
+606,408,NB Platt + Redwood,osm_direct,https://www.openstreetmap.org/node/5246312651,1.39,False
+614,417,SB Carpenter Rd + Carpenter Place,osm_direct,https://www.openstreetmap.org/node/9566449071,7.89,False
+617,420,Meijer + Carpenter Rd,osm_direct,https://www.openstreetmap.org/node/2738679176,13.44,False
+619,422,NB Carpenter Rd + Carpenter Place,osm_direct,https://www.openstreetmap.org/node/6265091679,1.18,False
+626,430,EB Packard + Golfside,osm_proximity,https://www.openstreetmap.org/node/13621440848,3.12,False
+650,455,WB Packard + Carpenter,osm_direct,https://www.openstreetmap.org/node/3509111947,0.78,False
+655,460,SB Platt + Packard,osm_direct,https://www.openstreetmap.org/node/3509111941,3.03,False
+660,466,Ellsworth + Braeburn,osm_direct,https://www.openstreetmap.org/node/5939844873,14.52,False
+663,470,Stone School  + Stone School Cir,osm_direct,https://www.openstreetmap.org/node/3894222073,7.94,False
+664,472,Stone School + Birch Hol,osm_direct,https://www.openstreetmap.org/node/3894222076,6.53,False
+668,477,Packard + Pine Valley,osm_direct,https://www.openstreetmap.org/node/4583459694,7.32,False
+691,504,Eisenhower + Boardwalk,osm_direct,https://www.openstreetmap.org/node/3509089952,15.45,False
+717,559,Eisenhower + Boardwalk,osm_direct,https://www.openstreetmap.org/node/3922612153,10.55,False
+749,600,Packard + Hikone,osm_direct,https://www.openstreetmap.org/node/3509089943,14.2,False
+783,648,Eisenhower + Homestead Commons,osm_direct,https://www.openstreetmap.org/node/3509089945,27.43,False
+817,686,Pauline + Stadium,osm_proximity,https://www.openstreetmap.org/node/4959186997,6.99,False
+826,695,Huron  + Chapin,osm_direct,https://www.openstreetmap.org/node/4839341207,6.71,False
+83,1221,Plymouth + Barton,osm_proximity,https://www.openstreetmap.org/node/6010983907,8.46,False
+893,776,Catherine + Fourth,osm_proximity,https://www.openstreetmap.org/node/4598137000,8.73,False
+97,1285,Geddes + CCTC,osm_proximity,https://www.openstreetmap.org/node/12185235001,3.29,False
