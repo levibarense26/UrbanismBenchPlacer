@@ -1,7 +1,7 @@
 "use strict";
 
 const COLORS = ["#f3ec9b", "#b7d47e", "#6eac83", "#337b79", "#254c68", "#20273f"];
-const SIZE_RANGE = [5, 11];
+const STOP_RADIUS_PX = 4;
 const BENCH_STYLE = { radius: 9, color: "#111", weight: 4, fillColor: "#fff", fillOpacity: 1 };
 const MISSING_STYLE = { radius: 4, color: "#68716d", weight: 1.5, fill: false };
 const ROUTE_STYLE = { color: "#6f7773", weight: 2, opacity: 0.6 };
@@ -47,15 +47,10 @@ function getColor(score) {
   return `rgb(${rgb.join(",")})`;
 }
 
-function getRadius(score) {
-  const [min, max] = SIZE_RANGE;
-  return min + (max - min) * score / 100;
-}
-
 function stopStyle(stop, score) {
   if (stop.has_bench) return { ...BENCH_STYLE, fill: true };
   if (score == null) return { ...MISSING_STYLE };
-  return { radius: getRadius(score), color: "#33473d", weight: 0.8, fill: true,
+  return { radius: STOP_RADIUS_PX, color: "#33473d", weight: 0.8, fill: true,
     fillColor: getColor(score), fillOpacity: 0.92 };
 }
 
@@ -157,20 +152,6 @@ function buildControls(config, onSelect) {
     label.append(input, document.createTextNode(score.label));
     options.append(label);
   }
-}
-
-// Show readable schedule dates and the ACS period from the data config.
-function renderSources(config) {
-  const { data_vintage: vintage, footer } = config;
-  const formatter = new Intl.DateTimeFormat(footer.locale, {
-    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-  });
-  const date = value => formatter.format(new Date(value.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3")));
-  const schedule = message(footer.schedule, { start: date(vintage.gtfs_start), end: date(vintage.gtfs_end) });
-  const service = message(footer.service, { date: date(vintage.service_date) });
-  const acs = message(footer.acs, { start: vintage.acs_year - 4, end: vintage.acs_year });
-  byId("sources").append(element("p", "", [schedule, service, acs].join(footer.separator)),
-    ...config.sources.map(text => element("p", "", text)));
 }
 
 // Reserve white diamonds for OpenStreetMap evidence.
@@ -294,7 +275,6 @@ async function start() {
     const map = makeMap(config, routes, basemap);
     const markerLayer = createStopLayer(map, stops, benches, config);
     startDecisionTools(config, stops, markerLayer);
-    renderSources(config);
     status.hidden = !basemap.message;
     if (basemap.message) status.textContent = basemap.message;
   } catch (error) {

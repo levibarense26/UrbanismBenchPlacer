@@ -12,7 +12,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
-.page-header, main, .page-footer {
+.page-header, main {
   width: min(100% - 2rem, 90rem);
   margin-inline: auto;
 }
@@ -75,8 +75,6 @@ button:focus-visible, input:focus-visible, a:focus-visible,
 .swatch.bench { border: 3px solid #111; background: white; border-radius: 50%; }
 .swatch.missing { width: .65rem; height: .65rem; border: 1.5px solid #68716d; border-radius: 50%; }
 .swatch.route { height: 2px; background: #6f7773; opacity: .6; }
-.page-footer { padding: .8rem 0 1.2rem; color: var(--muted); font-size: .82rem; }
-.page-footer p { margin: .3rem 0; }
 .stop-popup { max-height: min(22rem, 49svh); overflow: auto; padding: .15rem .4rem .2rem .15rem; }
 .stop-popup h3 { font-size: 1.05rem; margin: 0 0 .2rem; line-height: 1.2; }
 .stop-popup h4, .stop-popup h5 { margin: .65rem 0 .2rem; }
@@ -95,7 +93,7 @@ button:focus-visible, input:focus-visible, a:focus-visible,
 .score-track span { display: block; height: 100%; background: var(--accent); }
 .variable-definition { display: block; color: var(--muted); font-size: .75rem; }
 @media (max-width: 36rem) {
-  .page-header, main, .page-footer { width: calc(100% - 1rem); }
+  .page-header, main { width: calc(100% - 1rem); }
   .score-panel { position: relative; top: auto; left: auto; width: auto; margin: .35rem .45rem .45rem; }
   #map { height: clamp(24rem, 61svh, 38rem); }
   .legend-panel { width: 11.25rem; bottom: 2rem; padding: .45rem .55rem; }
